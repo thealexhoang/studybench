@@ -1,0 +1,84 @@
+import {exams,topics} from "./catalog.js";
+import {bank} from "./bank.js";
+import {buildSet,scoreSet} from "./engine.js";
+const $=id=>document.getElementById(id);
+const views=["home","detail","quiz"];
+const make=(tag,value="",cls="")=>{const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n;};
+function button(label,action,cls="quiet"){const b=make("button",label,cls);b.type="button";b.addEventListener("click",action);return b;}
+function link(label,href){const n=make("a",label);n.href=href;n.rel="noreferrer";return n;}
+const key="studybench-history-v1";
+let session=null,interval=null,subject="All";
+function history(){try{const x=JSON.parse(localStorage.getItem(key));return x&&typeof x==="object"&&!Array.isArray(x)?x:{};}catch{return {};}}
+function save(e,points,count){try{const h=history();h[e.id]={points,count};localStorage.setItem(key,JSON.stringify(h));}catch{/* Practice works without persistence. */}}
+function show(id){for(const name of views)$(name).hidden=name!==id;if(id!=="home")$(id).focus();window.scrollTo(0,0);}
+function home(){clearInterval(interval);session=null;show("home");$("exams").focus();}
+function trackLabel(e){return (e.id.startsWith("ap-")?"AP":"CLEP")+" · "+e.subject;}
+function pool(e){return bank.filter(q=>e.scope.includes(q[0]) && (!q[5] || q[5].includes(e.id)));}
+function renderCatalog(){
+ const subset=exams.filter(e=>subject==="All"||e.subject===subject);
+ $("filters").replaceChildren(...["All","Math","Physics","Biology","Integrated"].map(s=>{const b=button(s,()=>{subject=s;renderCatalog();[...$("filters").children].find(n=>n.textContent===s)?.focus();});b.setAttribute("aria-pressed",String(s===subject));return b;}));
+ $("catalog-count").textContent=subset.length+" exams · "+bank.length+" original questions in the shared bank";
+ $("catalog").replaceChildren(...subset.map(e=>{const box=make("article","","card");box.append(make("span",trackLabel(e),"pill"),make("h3",e.title),make("p",pool(e).length+" available practice questions","small"),button("Open exam",()=>openExam(e),"primary"));return box;}));
+}
+function openExam(e){
+ const v=$("detail");v.replaceChildren();v.className="view";
+ v.append(button("All exams",home),make("p",trackLabel(e),"eyebrow"),make("h1",e.title));
+ const panel=make("section","","panel");panel.append(make("h2","Practice"),make("p","Original questions. Short sets, not full exams. Topics may overlap across courses."));
+ const available=pool(e);const sel=make("select");sel.id="topic";const all=make("option","Mixed topics");all.value="";sel.append(all);
+ for(const slug of [...new Set(available.map(q=>q[0]))]){const o=make("option",topics[slug]);o.value=slug;sel.append(o);}
+ const field=make("div","","field");const label=make("label","Topic");label.htmlFor=sel.id;field.append(label,sel);panel.append(field);
+ const group=make("div","","actions");const practice=button("Start practice",()=>start(e,sel.value,false),"primary");const timed=button("Start timed drill",()=>start(e,sel.value,true));group.append(practice,timed);panel.append(group);
+ const count=make("p","","small");count.id="available-count";const refresh=()=>{const total=available.filter(q=>!sel.value||q[0]===sel.value).length;count.textContent=Math.min(total,10)+" questions per set · Timed drill uses the exam’s average pace.";practice.disabled=timed.disabled=total===0;};
+ sel.addEventListener("change",refresh);panel.append(count);refresh();
+ const last=history()[e.id];if(last&&Number.isInteger(last.points)&&Number.isInteger(last.count)&&last.count>0&&last.points>=0&&last.points<=last.count)panel.append(make("p","Last local result: "+last.points+" / "+last.count,"small"));v.append(panel);
+ const outline=make("section","","panel");outline.append(make("h2","Official exam outline"),make("p",(e.weight?"":"About ")+e.count+" questions · "+e.minutes+" min"+(e.weight?" · "+e.weight+" of AP score":"")),make("p",e.notes),make("p","Approximate topic weighting; the starter bank does not cover every unit.","small"));
+ const ul=make("ul","","outline");for(const [name,weight] of e.outline)ul.append(make("li",name+" · "+weight+"%"));outline.append(ul);
+ const links=make("div","","actions");links.append(link("Official exam details",e.url));if(e.course!==e.url)links.append(link("Official course outline",e.course));if(e.weight)links.append(link("AP calculator rules","https://apcentral.collegeboard.org/exam-administration-ordering-scores/administering-exams/exam-policies/calculator-policy"));outline.append(links);v.append(outline);show("detail");
+}
+function start(e,slug,timed,items=null){
+ clearInterval(interval);
+ const questions=buildSet(items??pool(e).filter(q=>!slug||q[0]===slug),10);
+ if(!questions.length)return;
+ session={e,slug,timed,questions,i:0,selected:null,graded:false,answers:[],deadline:Date.now()+Math.round(e.minutes*60000/e.count*questions.length)};
+ show("quiz");renderQuestion();if(timed)interval=setInterval(updateClock,250);
+}
+function updateClock(){
+ const s=session;if(!s?.timed)return;
+ const left=Math.max(0,Math.ceil((s.deadline-Date.now())/1000));const n=$("timer");
+ if(n)n.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+ if(!left)finish(true);
+}
+function deliverAnswer(){
+ const s=session;if(s.selected===null||s.graded)return;
+ s.answers[s.i]=s.selected;
+ if(s.timed){advance();return;}
+ s.graded=true;renderQuestion();$("feedback")?.focus();
+}
+function advance(){const s=session;if(s.i+1===s.questions.length){finish();return;}s.i++;s.selected=null;s.graded=false;renderQuestion();$("question-title").focus();}
+function renderQuestion(){
+ const s=session;const {row,choices}=s.questions[s.i];const v=$("quiz");v.replaceChildren();v.className="view";
+ const bar=make("div","","quizbar");bar.append(button("Exit drill",()=>{clearInterval(interval);session=null;openExam(s.e);}),make("span",s.timed?"Timed drill":"Practice","pill"));v.append(bar,make("p",s.e.title,"eyebrow"));
+ const indicator=make("div","","quizbar");indicator.append(make("span","Question "+(s.i+1)+" of "+s.questions.length));if(s.timed){const clock=make("span","","clock");clock.id="timer";clock.setAttribute("role","timer");indicator.append(clock);}v.append(indicator);
+ const prog=make("progress");prog.max=s.questions.length;prog.value=s.i+1;prog.setAttribute("aria-label","Question progress");v.append(prog);
+ const panel=make("section","","panel");const title=make("h1",row[1],"questiontitle prompt");title.tabIndex=-1;title.id="question-title";panel.append(make("p",topics[row[0]],"small"),title);
+ const options=make("div","","choices");const buttons=[];
+ for(const [idx,c] of choices.entries()){
+ const b=button(String.fromCharCode(65+idx)+".  "+c.text,()=>{s.selected=idx;buttons.forEach((n,j)=>n.setAttribute("aria-pressed",String(j===idx)));submit.disabled=false;});
+ b.setAttribute("aria-pressed",String(idx===s.selected));if(s.graded){b.disabled=true;if(c.isCorrect)b.classList.add("correct");else if(idx===s.selected)b.classList.add("incorrect");}buttons.push(b);options.append(b);
+ }
+ panel.append(options);
+ const submit=button(s.timed?"Lock in answer":"Check answer",deliverAnswer,"primary");submit.disabled=s.selected===null;
+ if(s.graded){const good=choices[s.selected].isCorrect;const p=make("p",(good?"Correct. ":"Not quite. ")+row[4],"feedback");p.id="feedback";p.tabIndex=-1;panel.append(p,button(s.i+1===s.questions.length?"See results":"Next question",advance,"primary"));}else{panel.append(submit);if(s.timed)panel.append(document.createTextNode(" "),button("Skip question",advance));}
+ v.append(panel);if(s.timed)updateClock();
+}
+function finish(expired=false){
+ clearInterval(interval);const s=session;if(!s||s.finished)return;s.finished=true;
+ const {points,missed}=scoreSet(s.questions,s.answers);save(s.e,points,s.questions.length);const v=$("quiz");v.replaceChildren();v.className="view";
+ const h=make("h1","Drill results");h.tabIndex=-1;v.append(h);
+ const p=make("section","","panel");p.append(make("p",points+" / "+s.questions.length,"score"),make("p",(expired?"Time expired. Unsubmitted answers count as missed. ":"")+"Raw practice score, not an AP or CLEP score."));
+ const actions=make("div","","actions");actions.append(button("New set",()=>start(s.e,s.slug,s.timed),"primary"),button("Back to exam",()=>openExam(s.e)));
+ if(missed.length)actions.append(button("Retry missed",()=>start(s.e,s.slug,false,missed.map(m=>m.row))));p.append(actions);v.append(p);const review=make("section","","panel");review.append(make("h2","Answer review"));
+ for(const [i,q] of s.questions.entries()){const d=make("details");const c=q.choices[s.answers[i]];d.append(make("summary",(c?.isCorrect?"Correct":c?"Missed":"Unanswered")+" · "+topics[q.row[0]]),make("p",q.row[1],"prompt"),make("p","Your answer: "+(c?.text??"Not submitted")),make("p","Correct answer: "+q.row[2][q.row[3]]),make("p",q.row[4]));review.append(d);}v.append(review);h.focus();
+}
+document.querySelectorAll(".top nav a").forEach(n=>n.addEventListener("click",()=>{if($("home").hidden)home();}));
+$("clear-history").addEventListener("click",()=>{try{localStorage.removeItem(key);$("history-status").textContent="Local history cleared.";}catch{$("history-status").textContent="Local browser storage is unavailable.";}});renderCatalog();
