@@ -772,5 +772,645 @@ export const bank = [
     ],
     2,
     "The frequency is fixed by the source; speed and wavelength decrease in glass."
+  ],
+  [
+    "limits",
+    "What is lim as x → 2 of (x³ − 8)/(x − 2)?",
+    [
+      "4",
+      "6",
+      "8",
+      "12"
+    ],
+    3,
+    "Factor x³ − 8 = (x − 2)(x² + 2x + 4), then evaluate the remaining polynomial at 2.",
+    [
+      "ap-calculus-ab"
+    ],
+    1
+  ],
+  [
+    "limits",
+    "Let f(x) = 2x + a for x < 3 and f(x) = x² − a for x ≥ 3. For which a is f continuous at x = 3?",
+    [
+      "3/2",
+      "−3/2",
+      "3",
+      "−3"
+    ],
+    0,
+    "The two expressions agree at 3 if 6 + a = 9 − a, so a = 3/2.",
+    [
+      "ap-calculus-ab"
+    ],
+    1
+  ],
+  [
+    "limits",
+    "What is lim as x → 0 of x² sin(1/x)?",
+    [
+      "−1",
+      "0",
+      "1",
+      "Does not exist"
+    ],
+    1,
+    "The expression lies between −x² and x². Both bounds approach zero.",
+    [
+      "ap-calculus-ab"
+    ],
+    1
+  ],
+  [
+    "limits",
+    "What is lim as x → −∞ of √(4x² + 1)/x?",
+    [
+      "−∞",
+      "2",
+      "−2",
+      "0"
+    ],
+    2,
+    "Factor |x| out of the root. For negative x, |x|/x = −1; the remaining root approaches 2.",
+    [
+      "ap-calculus-ab"
+    ],
+    1
+  ],
+  [
+    "limits",
+    "A continuous function on [0, 4] satisfies f(0) = −2, f(2) = 3, and f(4) = −1. What is guaranteed?",
+    [
+      "Exactly two zeros in (0, 4)",
+      "At least one zero in (0, 2) and one in (2, 4)",
+      "A zero at x = 1",
+      "A zero where the derivative is zero"
+    ],
+    1,
+    "The Intermediate Value Theorem applies separately on [0, 2] and [2, 4]. It does not fix the number of zeros.",
+    [
+      "ap-calculus-ab"
+    ],
+    1
+  ],
+  [
+    "derivatives",
+    "For a differentiable function f, what is lim as h → 0 of [f(3 + 2h) − f(3)]/h?",
+    [
+      "f′(3)",
+      "f′(6)",
+      "2f′(3)",
+      "f′(3)/2"
+    ],
+    2,
+    "Set k = 2h. Then 1/h = 2/k, so this is twice the derivative limit at 3.",
+    [
+      "ap-calculus-ab"
+    ],
+    2
+  ],
+  [
+    "derivatives",
+    "If f(x) = (x² + 1) sin x, what is f′(π/2)?",
+    [
+      "0",
+      "1",
+      "π/2",
+      "π"
+    ],
+    3,
+    "The product gives 2x sin x + (x² + 1) cos x. At π/2 the second term vanishes.",
+    [
+      "ap-calculus-ab"
+    ],
+    2
+  ],
+  [
+    "derivatives",
+    "If f(x) = (2x + 1)/(x − 2), what is f′(3)?",
+    [
+      "−5",
+      "5",
+      "−7",
+      "2"
+    ],
+    0,
+    "The quotient rule yields −5/(x − 2)², which equals −5 at x = 3.",
+    [
+      "ap-calculus-ab"
+    ],
+    2
+  ],
+  [
+    "derivatives",
+    "Let f(x) = |x² − 4|. At which points does f fail to be differentiable?",
+    [
+      "0 only",
+      "−2 only",
+      "−2 and 2 only",
+      "−2, 0, and 2"
+    ],
+    2,
+    "At ±2 the sign changes and the one-sided derivatives disagree. Elsewhere f agrees locally with a polynomial.",
+    [
+      "ap-calculus-ab"
+    ],
+    2
+  ],
+  [
+    "derivatives",
+    "If f(x) = x^(−2) + 3eˣ, what is f′(1)?",
+    [
+      "−2 + 3e",
+      "2 + 3e",
+      "−2 + 3",
+      "−1 + 3e"
+    ],
+    0,
+    "The derivative is −2x^(−3) + 3eˣ. Substituting x = 1 gives −2 + 3e.",
+    [
+      "ap-calculus-ab"
+    ],
+    2
+  ],
+  [
+    "derivatives",
+    "If g(x) = exp(sin x), what is g′(π/3)?",
+    [
+      "exp(√3/2)",
+      "(√3/2) exp(1/2)",
+      "(1/2) exp(√3/2)",
+      "(1/2) exp(1/2)"
+    ],
+    2,
+    "The chain rule gives exp(sin x) cos x. At π/3, sin x = √3/2 and cos x = 1/2.",
+    [
+      "ap-calculus-ab"
+    ],
+    3
+  ],
+  [
+    "derivatives",
+    "On the curve x² + xy + y² = 7, what is dy/dx at (1, 2)?",
+    [
+      "−5/4",
+      "−4/5",
+      "4/5",
+      "−2"
+    ],
+    1,
+    "Implicit differentiation gives (x + 2y)y′ = −(2x + y). At (1, 2) this yields −4/5.",
+    [
+      "ap-calculus-ab"
+    ],
+    3
+  ],
+  [
+    "derivatives",
+    "A differentiable one-to-one function f satisfies f(2) = 5 and f′(2) = 4. What is (f⁻¹)′(5)?",
+    [
+      "1/5",
+      "1/2",
+      "4",
+      "1/4"
+    ],
+    3,
+    "The inverse derivative at 5 is the reciprocal of f′ at f⁻¹(5) = 2, or 1/4.",
+    [
+      "ap-calculus-ab"
+    ],
+    3
+  ],
+  [
+    "derivatives",
+    "What is the derivative of arctan(3x²) at x = 1?",
+    [
+      "3/5",
+      "1/10",
+      "6/5",
+      "3/10"
+    ],
+    0,
+    "The derivative is 6x/(1 + 9x⁴), and its value at x = 1 is 6/10.",
+    [
+      "ap-calculus-ab"
+    ],
+    3
+  ],
+  [
+    "derivatives",
+    "If h(x) = [f(x)]³, f(1) = 2, f′(1) = −1, and f″(1) = 3, what is h″(1)?",
+    [
+      "24",
+      "36",
+      "48",
+      "−24"
+    ],
+    2,
+    "Differentiate h′ = 3f²f′ to get h″ = 6f(f′)² + 3f²f″. Substituting gives 12 + 36 = 48.",
+    [
+      "ap-calculus-ab"
+    ],
+    3
+  ],
+  [
+    "derivatives",
+    "A particle has position s(t) = t³ − 4t² + 2t meters. What is its speed at t = 2 seconds?",
+    [
+      "−2 m/s",
+      "0 m/s",
+      "2 m/s",
+      "6 m/s"
+    ],
+    2,
+    "Velocity is 3t² − 8t + 2, which is −2 at t = 2. Speed is its magnitude, 2 m/s.",
+    [
+      "ap-calculus-ab"
+    ],
+    4
+  ],
+  [
+    "derivatives",
+    "A sphere’s radius increases at 0.2 cm/s. At radius 5 cm, how fast is its volume increasing?",
+    [
+      "5π cm³/s",
+      "10π cm³/s",
+      "20π cm³/s",
+      "100π cm³/s"
+    ],
+    2,
+    "From V = (4/3)πr³, dV/dt = 4πr²(dr/dt) = 4π(25)(0.2) = 20π.",
+    [
+      "ap-calculus-ab"
+    ],
+    4
+  ],
+  [
+    "derivatives",
+    "Using the linearization of √x at x = 25, estimate √26.",
+    [
+      "5.01",
+      "5.1",
+      "5.2",
+      "5.5"
+    ],
+    1,
+    "The slope at 25 is 1/10. The linear estimate is 5 + (1/10)(26 − 25) = 5.1.",
+    [
+      "ap-calculus-ab"
+    ],
+    4
+  ],
+  [
+    "derivatives",
+    "Water volume V(t) is measured in liters, with t in minutes. If V′(8) = −0.6, what follows?",
+    [
+      "Exactly 0.6 liter remained at minute 8",
+      "Exactly 0.6 liter drained in the eighth minute",
+      "The average loss over eight minutes was 0.6 liter per minute",
+      "At minute 8, volume was decreasing at 0.6 liter per minute"
+    ],
+    3,
+    "The derivative is an instantaneous rate, not a volume or a change over a whole minute.",
+    [
+      "ap-calculus-ab"
+    ],
+    4
+  ],
+  [
+    "limits",
+    "What is lim as x → 0 of [exp(2x) − 1 − 2x]/x²?",
+    [
+      "0",
+      "1",
+      "2",
+      "4"
+    ],
+    2,
+    "The limit is of 0/0 form at first and after one derivative. Applying L’Hôpital twice gives 4 exp(2x)/2 → 2.",
+    [
+      "ap-calculus-ab"
+    ],
+    4
+  ],
+  [
+    "derivatives",
+    "For which x does f(x) = x³ − 6x² + 9x have a local maximum?",
+    [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    1,
+    "f′(x) = 3(x − 1)(x − 3). Its sign changes from positive to negative at x = 1.",
+    [
+      "ap-calculus-ab"
+    ],
+    5
+  ],
+  [
+    "derivatives",
+    "Which x satisfies the Mean Value Theorem conclusion for f(x) = √x on [1, 9]?",
+    [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    2,
+    "The secant slope is 1/4. Solving f′(x) = 1/(2√x) = 1/4 gives x = 4.",
+    [
+      "ap-calculus-ab"
+    ],
+    5
+  ],
+  [
+    "derivatives",
+    "Let f″(x) = (x − 1)²(x + 2) on the real line. Where does f have an inflection point?",
+    [
+      "−2 only",
+      "1 only",
+      "−2 and 1",
+      "Neither −2 nor 1"
+    ],
+    0,
+    "The square factor does not change sign at 1. The factor x + 2 changes sign at −2, changing concavity there.",
+    [
+      "ap-calculus-ab"
+    ],
+    5
+  ],
+  [
+    "derivatives",
+    "A rectangle has lower corners on the x-axis and upper corners on y = 12 − x², symmetric about the y-axis. What is its maximum area?",
+    [
+      "24",
+      "28",
+      "36",
+      "32"
+    ],
+    3,
+    "For half-width a, area is 2a(12 − a²). On the allowed interval, its derivative changes from positive to negative at a = 2, yielding area 32.",
+    [
+      "ap-calculus-ab"
+    ],
+    5
+  ],
+  [
+    "derivatives",
+    "A differentiable function satisfies f(2) = 5, f(3) = 7, and 1 ≤ f′(x) ≤ 3 on [2, 4]. Which value cannot equal f(4)?",
+    [
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    3,
+    "The Mean Value Theorem on [3, 4] gives 1 ≤ f(4) − 7 ≤ 3. Thus f(4) lies in [8, 10].",
+    [
+      "ap-calculus-ab"
+    ],
+    5
+  ],
+  [
+    "integrals",
+    "For F(x) = ∫ from 1 to x² of cos(t²) dt, what is F′(x)?",
+    [
+      "cos(x⁴)",
+      "2x cos(x⁴)",
+      "2x cos(x²)",
+      "−4x³ sin(x⁴)"
+    ],
+    1,
+    "The Fundamental Theorem evaluates cos(t²) at t = x², and the chain rule supplies the factor 2x.",
+    [
+      "ap-calculus-ab"
+    ],
+    6
+  ],
+  [
+    "integrals",
+    "At x = 0, 1, 3, the corresponding f(x) values are 2, 4, 5. What is the trapezoidal approximation to ∫ from 0 to 3 of f(x) dx using those two intervals?",
+    [
+      "7.5",
+      "10.5",
+      "12",
+      "13.5"
+    ],
+    2,
+    "The widths are 1 and 2. Add (1)(2 + 4)/2 and (2)(4 + 5)/2 to get 12.",
+    [
+      "ap-calculus-ab"
+    ],
+    6
+  ],
+  [
+    "integrals",
+    "What is ∫ from 0 to 2 of x√(1 + x²) dx?",
+    [
+      "(5√5 − 1)/3",
+      "(5√5 − 1)/2",
+      "(√5 − 1)/3",
+      "(5√5 + 1)/3"
+    ],
+    0,
+    "Set u = 1 + x², so x dx = du/2 and the limits become 1 and 5. Evaluate u^(3/2)/3 at those limits.",
+    [
+      "ap-calculus-ab"
+    ],
+    6
+  ],
+  [
+    "integrals",
+    "The integral of f from 0 to 2 is −3, and its integral from 0 to 5 is 4. What is the integral of 2f(x) − 1 from 2 to 5?",
+    [
+      "5",
+      "8",
+      "14",
+      "11"
+    ],
+    3,
+    "The integral of f from 2 to 5 is 4 − (−3) = 7. Area from the constant term is −3. Together they give 2(7) − 3 = 11.",
+    [
+      "ap-calculus-ab"
+    ],
+    6
+  ],
+  [
+    "integrals",
+    "A pump fills a tank at 8 + 2t liters per hour while a leak drains 3t liters per hour. It starts with 10 liters. How much does it hold after 4 hours?",
+    [
+      "24 L",
+      "34 L",
+      "42 L",
+      "58 L"
+    ],
+    1,
+    "Integrating the net rate 8 − t from 0 to 4 gives 24 L. Adding the initial 10 L yields 34 L.",
+    [
+      "ap-calculus-ab"
+    ],
+    6
+  ],
+  [
+    "derivatives",
+    "A solution curve satisfies dy/dx = x(2 − y). What is its tangent slope at (−2, 3)?",
+    [
+      "−6",
+      "−2",
+      "2",
+      "6"
+    ],
+    2,
+    "Substitute the point: (−2)(2 − 3) = 2.",
+    [
+      "ap-calculus-ab"
+    ],
+    7
+  ],
+  [
+    "integrals",
+    "Which function solves y′ = 3x²y and satisfies y(0) = 2?",
+    [
+      "2 exp(x³)",
+      "2 exp(3x²)",
+      "exp(2x³)",
+      "x³ + 2"
+    ],
+    0,
+    "Separate variables: ln|y| = x³ + C. The initial value selects y = 2 exp(x³).",
+    [
+      "ap-calculus-ab"
+    ],
+    7
+  ],
+  [
+    "integrals",
+    "For the solution of dy/dx = (3x²)/(2y) with y(1) = 2, what is y(2)?",
+    [
+      "√8",
+      "8",
+      "11",
+      "√11"
+    ],
+    3,
+    "Integrate 2y dy = 3x² dx to get y² = x³ + C. Substituting x = 1 gives C = 3; take the positive root.",
+    [
+      "ap-calculus-ab"
+    ],
+    7
+  ],
+  [
+    "derivatives",
+    "A solution satisfies y′ = 5 − 2y and y(0) = 4. How does it behave at t = 0?",
+    [
+      "Increasing and concave down",
+      "Decreasing and concave up",
+      "Increasing and concave up",
+      "Decreasing and concave down"
+    ],
+    1,
+    "At t = 0, y′ = 5 − 8 = −3. Then y″ = −2y′ = 6, so it is decreasing and concave up.",
+    [
+      "ap-calculus-ab"
+    ],
+    7
+  ],
+  [
+    "derivatives",
+    "A dye’s amount decreases at a rate proportional to the amount present. It starts at 80 g and is 40 g after 6 minutes. How much remains after 15 minutes?",
+    [
+      "10 g",
+      "20 g",
+      "10√2 g",
+      "80/3 g"
+    ],
+    2,
+    "The half-life is six minutes. After 15 minutes, the amount is 80(1/2)^(15/6) = 10√2 g.",
+    [
+      "ap-calculus-ab"
+    ],
+    7
+  ],
+  [
+    "integrals",
+    "Find the area enclosed by y = x² and y = 2x.",
+    [
+      "4/3",
+      "2/3",
+      "8/3",
+      "4"
+    ],
+    0,
+    "The curves meet at 0 and 2. Integrate upper minus lower, 2x − x², over that interval to get 4/3.",
+    [
+      "ap-calculus-ab"
+    ],
+    8
+  ],
+  [
+    "integrals",
+    "A particle moves along a line with velocity v(t) = t − 2 for 0 ≤ t ≤ 5. What is the total distance traveled?",
+    [
+      "5/2",
+      "9/2",
+      "25/2",
+      "13/2"
+    ],
+    3,
+    "Integrate |t − 2|, which gives two triangular areas, 2 and 9/2. The total is 13/2.",
+    [
+      "ap-calculus-ab"
+    ],
+    8
+  ],
+  [
+    "integrals",
+    "The region bounded by y = √x, y = 0, and x = 4 is revolved about the x-axis. What is its volume?",
+    [
+      "4π",
+      "8π",
+      "16π",
+      "32π/3"
+    ],
+    1,
+    "Disks have radius √x and area πx. The integral of πx from 0 to 4 gives 8π.",
+    [
+      "ap-calculus-ab"
+    ],
+    8
+  ],
+  [
+    "integrals",
+    "A solid has base 0 ≤ x ≤ 2 and 0 ≤ y ≤ 2 − x. Cross sections perpendicular to the x-axis are squares with sides spanning the base. What is the volume?",
+    [
+      "2",
+      "4/3",
+      "8/3",
+      "4"
+    ],
+    2,
+    "Each square has side 2 − x. Integrate (2 − x)² from 0 to 2 to get 8/3.",
+    [
+      "ap-calculus-ab"
+    ],
+    8
+  ],
+  [
+    "integrals",
+    "Find the average value of f(x) = 3x² on [1, 3].",
+    [
+      "13",
+      "9",
+      "26",
+      "27"
+    ],
+    0,
+    "The integral [x³] from 1 to 3 equals 26. Divide by the interval length, 2, to get 13.",
+    [
+      "ap-calculus-ab"
+    ],
+    8
   ]
 ];

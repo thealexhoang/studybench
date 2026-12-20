@@ -13,7 +13,10 @@ function save(e,points,count){try{const h=history();h[e.id]={points,count};local
 function show(id){for(const name of views)$(name).hidden=name!==id;if(id!=="home")$(id).focus();window.scrollTo(0,0);}
 function home(){clearInterval(interval);session=null;show("home");$("exams").focus();}
 function trackLabel(e){return (e.id.startsWith("ap-")?"AP":"CLEP")+" · "+e.subject;}
-function pool(e){return bank.filter(q=>e.scope.includes(q[0]) && (!q[5] || q[5].includes(e.id)));}
+const isAB=e=>e.id==="ap-calculus-ab";
+function pool(e){return bank.filter(q=>e.scope.includes(q[0]) && (!q[5] || q[5].includes(e.id)) && (!isAB(e)||Number.isInteger(q[6])));}
+function forSelection(e,slug){return pool(e).filter(q=>!slug||(isAB(e) ? q[6]===Number(slug) : q[0]===slug));}
+function questionLabel(e,row){return isAB(e)&&row[6] ? "Unit "+row[6]+" · "+e.outline[row[6]-1][0] : topics[row[0]];}
 function renderCatalog(){
  const subset=exams.filter(e=>subject==="All"||e.subject===subject);
  $("filters").replaceChildren(...["All","Math","Physics","Biology","Integrated"].map(s=>{const b=button(s,()=>{subject=s;renderCatalog();[...$("filters").children].find(n=>n.textContent===s)?.focus();});b.setAttribute("aria-pressed",String(s===subject));return b;}));
@@ -24,20 +27,21 @@ function openExam(e){
  const v=$("detail");v.replaceChildren();v.className="view";
  v.append(button("All exams",home),make("p",trackLabel(e),"eyebrow"),make("h1",e.title));
  const panel=make("section","","panel");panel.append(make("h2","Practice"),make("p","Original questions. Short sets, not full exams. Topics may overlap across courses."));
- const available=pool(e);const sel=make("select");sel.id="topic";const all=make("option","Mixed topics");all.value="";sel.append(all);
- for(const slug of [...new Set(available.map(q=>q[0]))]){const o=make("option",topics[slug]);o.value=slug;sel.append(o);}
- const field=make("div","","field");const label=make("label","Topic");label.htmlFor=sel.id;field.append(label,sel);panel.append(field);
+ const sel=make("select");sel.id="topic";const all=make("option",isAB(e)?"All eight units":"Mixed topics");all.value="";sel.append(all);
+ if(isAB(e))e.outline.forEach(([title],i)=>{const o=make("option","Unit "+(i+1)+" · "+title);o.value=String(i+1);sel.append(o);});
+ else for(const slug of [...new Set(pool(e).map(q=>q[0]))]){const o=make("option",topics[slug]);o.value=slug;sel.append(o);}
+ const field=make("div","","field");const label=make("label",isAB(e)?"Unit":"Topic");label.htmlFor=sel.id;field.append(label,sel);panel.append(field);
  const group=make("div","","actions");const practice=button("Start practice",()=>start(e,sel.value,false),"primary");const timed=button("Start timed drill",()=>start(e,sel.value,true));group.append(practice,timed);panel.append(group);
- const count=make("p","","small");count.id="available-count";const refresh=()=>{const total=available.filter(q=>!sel.value||q[0]===sel.value).length;count.textContent=Math.min(total,10)+" questions per set · Timed drill uses the exam’s average pace.";practice.disabled=timed.disabled=total===0;};
+ const count=make("p","","small");count.id="available-count";const refresh=()=>{const total=forSelection(e,sel.value).length;count.textContent=Math.min(total,10)+" questions per set · Timed drill uses the exam’s average pace.";practice.disabled=timed.disabled=total===0;};
  sel.addEventListener("change",refresh);panel.append(count);refresh();
  const last=history()[e.id];if(last&&Number.isInteger(last.points)&&Number.isInteger(last.count)&&last.count>0&&last.points>=0&&last.points<=last.count)panel.append(make("p","Last local result: "+last.points+" / "+last.count,"small"));v.append(panel);
- const outline=make("section","","panel");outline.append(make("h2","Official exam outline"),make("p",(e.weight?"":"About ")+e.count+" questions · "+e.minutes+" min"+(e.weight?" · "+e.weight+" of AP score":"")),make("p",e.notes),make("p","Approximate topic weighting; the starter bank does not cover every unit.","small"));
+ const outline=make("section","","panel");outline.append(make("h2","Official exam outline"),make("p",(e.weight?"":"About ")+e.count+" questions · "+e.minutes+" min"+(e.weight?" · "+e.weight+" of AP score":"")),make("p",e.notes),make("p",isAB(e)?"Approximate weighting. Each unit has five original practice questions.":"Approximate topic weighting; the starter bank does not cover every unit.","small"));
  const ul=make("ul","","outline");for(const [name,weight] of e.outline)ul.append(make("li",name+" · "+weight+"%"));outline.append(ul);
  const links=make("div","","actions");links.append(link("Official exam details",e.url));if(e.course!==e.url)links.append(link("Official course outline",e.course));if(e.weight)links.append(link("AP calculator rules","https://apcentral.collegeboard.org/exam-administration-ordering-scores/administering-exams/exam-policies/calculator-policy"));outline.append(links);v.append(outline);show("detail");
 }
 function start(e,slug,timed,items=null){
  clearInterval(interval);
- const questions=buildSet(items??pool(e).filter(q=>!slug||q[0]===slug),10);
+ const questions=buildSet(items??forSelection(e,slug),10,Math.random,isAB(e)?row=>row[6]:undefined);
  if(!questions.length)return;
  session={e,slug,timed,questions,i:0,selected:null,graded:false,answers:[],deadline:Date.now()+Math.round(e.minutes*60000/e.count*questions.length)};
  show("quiz");renderQuestion();if(timed)interval=setInterval(updateClock,250);
@@ -60,7 +64,7 @@ function renderQuestion(){
  const bar=make("div","","quizbar");bar.append(button("Exit drill",()=>{clearInterval(interval);session=null;openExam(s.e);}),make("span",s.timed?"Timed drill":"Practice","pill"));v.append(bar,make("p",s.e.title,"eyebrow"));
  const indicator=make("div","","quizbar");indicator.append(make("span","Question "+(s.i+1)+" of "+s.questions.length));if(s.timed){const clock=make("span","","clock");clock.id="timer";clock.setAttribute("role","timer");indicator.append(clock);}v.append(indicator);
  const prog=make("progress");prog.max=s.questions.length;prog.value=s.i+1;prog.setAttribute("aria-label","Question progress");v.append(prog);
- const panel=make("section","","panel");const title=make("h1",row[1],"questiontitle prompt");title.tabIndex=-1;title.id="question-title";panel.append(make("p",topics[row[0]],"small"),title);
+ const panel=make("section","","panel");const title=make("h1",row[1],"questiontitle prompt");title.tabIndex=-1;title.id="question-title";panel.append(make("p",questionLabel(s.e,row),"small"),title);
  const options=make("div","","choices");const buttons=[];
  for(const [idx,c] of choices.entries()){
  const b=button(String.fromCharCode(65+idx)+".  "+c.text,()=>{s.selected=idx;buttons.forEach((n,j)=>n.setAttribute("aria-pressed",String(j===idx)));submit.disabled=false;});
@@ -78,7 +82,7 @@ function finish(expired=false){
  const p=make("section","","panel");p.append(make("p",points+" / "+s.questions.length,"score"),make("p",(expired?"Time expired. Unsubmitted answers count as missed. ":"")+"Raw practice score, not an AP or CLEP score."));
  const actions=make("div","","actions");actions.append(button("New set",()=>start(s.e,s.slug,s.timed),"primary"),button("Back to exam",()=>openExam(s.e)));
  if(missed.length)actions.append(button("Retry missed",()=>start(s.e,s.slug,false,missed.map(m=>m.row))));p.append(actions);v.append(p);const review=make("section","","panel");review.append(make("h2","Answer review"));
- for(const [i,q] of s.questions.entries()){const d=make("details");const c=q.choices[s.answers[i]];d.append(make("summary",(c?.isCorrect?"Correct":c?"Missed":"Unanswered")+" · "+topics[q.row[0]]),make("p",q.row[1],"prompt"),make("p","Your answer: "+(c?.text??"Not submitted")),make("p","Correct answer: "+q.row[2][q.row[3]]),make("p",q.row[4]));review.append(d);}v.append(review);h.focus();
+ for(const [i,q] of s.questions.entries()){const d=make("details");const c=q.choices[s.answers[i]];d.append(make("summary",(c?.isCorrect?"Correct":c?"Missed":"Unanswered")+" · "+questionLabel(s.e,q.row)),make("p",q.row[1],"prompt"),make("p","Your answer: "+(c?.text??"Not submitted")),make("p","Correct answer: "+q.row[2][q.row[3]]),make("p",q.row[4]));review.append(d);}v.append(review);h.focus();
 }
 document.querySelectorAll(".top nav a").forEach(n=>n.addEventListener("click",()=>{if($("home").hidden)home();}));
 $("clear-history").addEventListener("click",()=>{try{localStorage.removeItem(key);$("history-status").textContent="Local history cleared.";}catch{$("history-status").textContent="Local browser storage is unavailable.";}});renderCatalog();
