@@ -13,10 +13,12 @@ function save(e,points,count){try{const h=history();h[e.id]={points,count};local
 function show(id){for(const name of views)$(name).hidden=name!==id;if(id!=="home")$(id).focus();window.scrollTo(0,0);}
 function home(){clearInterval(interval);session=null;show("home");$("exams").focus();}
 function trackLabel(e){return (e.id.startsWith("ap-")?"AP":"CLEP")+" · "+e.subject;}
-const isAB=e=>e.id==="ap-calculus-ab";
-function pool(e){return bank.filter(q=>e.scope.includes(q[0]) && (!q[5] || q[5].includes(e.id)) && (!isAB(e)||Number.isInteger(q[6])));}
-function forSelection(e,slug){return pool(e).filter(q=>!slug||(isAB(e) ? q[6]===Number(slug) : q[0]===slug));}
-function questionLabel(e,row){return isAB(e)&&row[6] ? "Unit "+row[6]+" · "+e.outline[row[6]-1][0] : topics[row[0]];}
+const unitDrills=new Set(["ap-calculus-ab","ap-calculus-bc","ap-physics-1","ap-physics-2","ap-physics-c-mechanics","ap-physics-c-electricity-and-magnetism"]);
+const hasUnits=e=>unitDrills.has(e.id);
+const unitNumber=(e,position)=>position+(e.id==="ap-physics-2"?8:e.id==="ap-physics-c-electricity-and-magnetism"?7:0);
+function pool(e){return bank.filter(q=>e.scope.includes(q[0]) && (!q[5] || q[5].includes(e.id)) && (!hasUnits(e)||Number.isInteger(q[6])));}
+function forSelection(e,slug){return pool(e).filter(q=>!slug||(hasUnits(e) ? q[6]===Number(slug) : q[0]===slug));}
+function questionLabel(e,row){return hasUnits(e)&&row[6] ? "Unit "+unitNumber(e,row[6])+" · "+e.outline[row[6]-1][0] : topics[row[0]];}
 function renderCatalog(){
  const subset=exams.filter(e=>subject==="All"||e.subject===subject);
  $("filters").replaceChildren(...["All","Math","Physics","Biology","Integrated"].map(s=>{const b=button(s,()=>{subject=s;renderCatalog();[...$("filters").children].find(n=>n.textContent===s)?.focus();});b.setAttribute("aria-pressed",String(s===subject));return b;}));
@@ -27,21 +29,21 @@ function openExam(e){
  const v=$("detail");v.replaceChildren();v.className="view";
  v.append(button("All exams",home),make("p",trackLabel(e),"eyebrow"),make("h1",e.title));
  const panel=make("section","","panel");panel.append(make("h2","Practice"),make("p","Original questions. Short sets, not full exams. Topics may overlap across courses."));
- const sel=make("select");sel.id="topic";const all=make("option",isAB(e)?"All eight units":"Mixed topics");all.value="";sel.append(all);
- if(isAB(e))e.outline.forEach(([title],i)=>{const o=make("option","Unit "+(i+1)+" · "+title);o.value=String(i+1);sel.append(o);});
+ const sel=make("select");sel.id="topic";const all=make("option",hasUnits(e)?"All units":"Mixed topics");all.value="";sel.append(all);
+ if(hasUnits(e))e.outline.forEach(([title],i)=>{const o=make("option","Unit "+unitNumber(e,i+1)+" · "+title);o.value=String(i+1);sel.append(o);});
  else for(const slug of [...new Set(pool(e).map(q=>q[0]))]){const o=make("option",topics[slug]);o.value=slug;sel.append(o);}
- const field=make("div","","field");const label=make("label",isAB(e)?"Unit":"Topic");label.htmlFor=sel.id;field.append(label,sel);panel.append(field);
+ const field=make("div","","field");const label=make("label",hasUnits(e)?"Unit":"Topic");label.htmlFor=sel.id;field.append(label,sel);panel.append(field);
  const group=make("div","","actions");const practice=button("Start practice",()=>start(e,sel.value,false),"primary");const timed=button("Start timed drill",()=>start(e,sel.value,true));group.append(practice,timed);panel.append(group);
  const count=make("p","","small");count.id="available-count";const refresh=()=>{const total=forSelection(e,sel.value).length;count.textContent=Math.min(total,10)+" questions per set · Timed drill uses the exam’s average pace.";practice.disabled=timed.disabled=total===0;};
  sel.addEventListener("change",refresh);panel.append(count);refresh();
  const last=history()[e.id];if(last&&Number.isInteger(last.points)&&Number.isInteger(last.count)&&last.count>0&&last.points>=0&&last.points<=last.count)panel.append(make("p","Last local result: "+last.points+" / "+last.count,"small"));v.append(panel);
- const outline=make("section","","panel");outline.append(make("h2","Official exam outline"),make("p",(e.weight?"":"About ")+e.count+" questions · "+e.minutes+" min"+(e.weight?" · "+e.weight+" of AP score":"")),make("p",e.notes),make("p",isAB(e)?"Approximate weighting. Each unit has five original practice questions.":"Approximate topic weighting; the starter bank does not cover every unit.","small"));
+ const outline=make("section","","panel");outline.append(make("h2","Official exam outline"),make("p",(e.weight?"":"About ")+e.count+" questions · "+e.minutes+" min"+(e.weight?" · "+e.weight+" of AP score":"")),make("p",e.notes),make("p",hasUnits(e)?"Approximate weighting. Each unit has an original starter drill.":"Approximate topic weighting; the starter bank does not cover every unit.","small"));
  const ul=make("ul","","outline");for(const [name,weight] of e.outline)ul.append(make("li",name+" · "+weight+"%"));outline.append(ul);
  const links=make("div","","actions");links.append(link("Official exam details",e.url));if(e.course!==e.url)links.append(link("Official course outline",e.course));if(e.weight)links.append(link("AP calculator rules","https://apcentral.collegeboard.org/exam-administration-ordering-scores/administering-exams/exam-policies/calculator-policy"));outline.append(links);v.append(outline);show("detail");
 }
 function start(e,slug,timed,items=null){
  clearInterval(interval);
- const questions=buildSet(items??forSelection(e,slug),10,Math.random,isAB(e)?row=>row[6]:undefined);
+ const questions=buildSet(items??forSelection(e,slug),10,Math.random,hasUnits(e)?row=>row[6]:undefined);
  if(!questions.length)return;
  session={e,slug,timed,questions,i:0,selected:null,graded:false,answers:[],deadline:Date.now()+Math.round(e.minutes*60000/e.count*questions.length)};
  show("quiz");renderQuestion();if(timed)interval=setInterval(updateClock,250);

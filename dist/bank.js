@@ -785,7 +785,8 @@ export const bank = [
     3,
     "Factor x³ − 8 = (x − 2)(x² + 2x + 4), then evaluate the remaining polynomial at 2.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     1
   ],
@@ -801,7 +802,8 @@ export const bank = [
     0,
     "The two expressions agree at 3 if 6 + a = 9 − a, so a = 3/2.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     1
   ],
@@ -817,7 +819,8 @@ export const bank = [
     1,
     "The expression lies between −x² and x². Both bounds approach zero.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     1
   ],
@@ -833,7 +836,8 @@ export const bank = [
     2,
     "Factor |x| out of the root. For negative x, |x|/x = −1; the remaining root approaches 2.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     1
   ],
@@ -849,7 +853,8 @@ export const bank = [
     1,
     "The Intermediate Value Theorem applies separately on [0, 2] and [2, 4]. It does not fix the number of zeros.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     1
   ],
@@ -865,7 +870,8 @@ export const bank = [
     2,
     "Set k = 2h. Then 1/h = 2/k, so this is twice the derivative limit at 3.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     2
   ],
@@ -881,7 +887,8 @@ export const bank = [
     3,
     "The product gives 2x sin x + (x² + 1) cos x. At π/2 the second term vanishes.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     2
   ],
@@ -897,7 +904,8 @@ export const bank = [
     0,
     "The quotient rule yields −5/(x − 2)², which equals −5 at x = 3.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     2
   ],
@@ -913,7 +921,8 @@ export const bank = [
     2,
     "At ±2 the sign changes and the one-sided derivatives disagree. Elsewhere f agrees locally with a polynomial.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     2
   ],
@@ -929,7 +938,8 @@ export const bank = [
     0,
     "The derivative is −2x^(−3) + 3eˣ. Substituting x = 1 gives −2 + 3e.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     2
   ],
@@ -945,7 +955,8 @@ export const bank = [
     2,
     "The chain rule gives exp(sin x) cos x. At π/3, sin x = √3/2 and cos x = 1/2.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     3
   ],
@@ -961,7 +972,8 @@ export const bank = [
     1,
     "Implicit differentiation gives (x + 2y)y′ = −(2x + y). At (1, 2) this yields −4/5.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     3
   ],
@@ -977,7 +989,8 @@ export const bank = [
     3,
     "The inverse derivative at 5 is the reciprocal of f′ at f⁻¹(5) = 2, or 1/4.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     3
   ],
@@ -993,7 +1006,8 @@ export const bank = [
     0,
     "The derivative is 6x/(1 + 9x⁴), and its value at x = 1 is 6/10.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     3
   ],
@@ -1009,7 +1023,8 @@ export const bank = [
     2,
     "Differentiate h′ = 3f²f′ to get h″ = 6f(f′)² + 3f²f″. Substituting gives 12 + 36 = 48.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     3
   ],
@@ -1025,7 +1040,8 @@ export const bank = [
     2,
     "Velocity is 3t² − 8t + 2, which is −2 at t = 2. Speed is its magnitude, 2 m/s.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     4
   ],
@@ -1041,7 +1057,8 @@ export const bank = [
     2,
     "From V = (4/3)πr³, dV/dt = 4πr²(dr/dt) = 4π(25)(0.2) = 20π.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     4
   ],
@@ -1057,7 +1074,8 @@ export const bank = [
     1,
     "The slope at 25 is 1/10. The linear estimate is 5 + (1/10)(26 − 25) = 5.1.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     4
   ],
@@ -1073,7 +1091,8 @@ export const bank = [
     3,
     "The derivative is an instantaneous rate, not a volume or a change over a whole minute.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     4
   ],
@@ -1089,7 +1108,8 @@ export const bank = [
     2,
     "The limit is of 0/0 form at first and after one derivative. Applying L’Hôpital twice gives 4 exp(2x)/2 → 2.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     4
   ],
@@ -1105,7 +1125,8 @@ export const bank = [
     1,
     "f′(x) = 3(x − 1)(x − 3). Its sign changes from positive to negative at x = 1.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     5
   ],
@@ -1121,7 +1142,8 @@ export const bank = [
     2,
     "The secant slope is 1/4. Solving f′(x) = 1/(2√x) = 1/4 gives x = 4.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     5
   ],
@@ -1137,7 +1159,8 @@ export const bank = [
     0,
     "The square factor does not change sign at 1. The factor x + 2 changes sign at −2, changing concavity there.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     5
   ],
@@ -1153,7 +1176,8 @@ export const bank = [
     3,
     "For half-width a, area is 2a(12 − a²). On the allowed interval, its derivative changes from positive to negative at a = 2, yielding area 32.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     5
   ],
@@ -1169,7 +1193,8 @@ export const bank = [
     3,
     "The Mean Value Theorem on [3, 4] gives 1 ≤ f(4) − 7 ≤ 3. Thus f(4) lies in [8, 10].",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     5
   ],
@@ -1185,7 +1210,8 @@ export const bank = [
     1,
     "The Fundamental Theorem evaluates cos(t²) at t = x², and the chain rule supplies the factor 2x.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     6
   ],
@@ -1201,7 +1227,8 @@ export const bank = [
     2,
     "The widths are 1 and 2. Add (1)(2 + 4)/2 and (2)(4 + 5)/2 to get 12.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     6
   ],
@@ -1217,7 +1244,8 @@ export const bank = [
     0,
     "Set u = 1 + x², so x dx = du/2 and the limits become 1 and 5. Evaluate u^(3/2)/3 at those limits.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     6
   ],
@@ -1233,7 +1261,8 @@ export const bank = [
     3,
     "The integral of f from 2 to 5 is 4 − (−3) = 7. Area from the constant term is −3. Together they give 2(7) − 3 = 11.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     6
   ],
@@ -1249,7 +1278,8 @@ export const bank = [
     1,
     "Integrating the net rate 8 − t from 0 to 4 gives 24 L. Adding the initial 10 L yields 34 L.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     6
   ],
@@ -1265,7 +1295,8 @@ export const bank = [
     2,
     "Substitute the point: (−2)(2 − 3) = 2.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     7
   ],
@@ -1281,7 +1312,8 @@ export const bank = [
     0,
     "Separate variables: ln|y| = x³ + C. The initial value selects y = 2 exp(x³).",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     7
   ],
@@ -1297,7 +1329,8 @@ export const bank = [
     3,
     "Integrate 2y dy = 3x² dx to get y² = x³ + C. Substituting x = 1 gives C = 3; take the positive root.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     7
   ],
@@ -1313,7 +1346,8 @@ export const bank = [
     1,
     "At t = 0, y′ = 5 − 8 = −3. Then y″ = −2y′ = 6, so it is decreasing and concave up.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     7
   ],
@@ -1329,7 +1363,8 @@ export const bank = [
     2,
     "The half-life is six minutes. After 15 minutes, the amount is 80(1/2)^(15/6) = 10√2 g.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     7
   ],
@@ -1345,7 +1380,8 @@ export const bank = [
     0,
     "The curves meet at 0 and 2. Integrate upper minus lower, 2x − x², over that interval to get 4/3.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     8
   ],
@@ -1361,7 +1397,8 @@ export const bank = [
     3,
     "Integrate |t − 2|, which gives two triangular areas, 2 and 9/2. The total is 13/2.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     8
   ],
@@ -1377,7 +1414,8 @@ export const bank = [
     1,
     "Disks have radius √x and area πx. The integral of πx from 0 to 4 gives 8π.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     8
   ],
@@ -1393,7 +1431,8 @@ export const bank = [
     2,
     "Each square has side 2 − x. Integrate (2 − x)² from 0 to 2 to get 8/3.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     8
   ],
@@ -1409,8 +1448,1753 @@ export const bank = [
     0,
     "The integral [x³] from 1 to 3 equals 26. Divide by the interval length, 2, to get 13.",
     [
-      "ap-calculus-ab"
+      "ap-calculus-ab",
+      "ap-calculus-bc"
     ],
     8
+  ],
+  [
+    "parametric",
+    "A curve has x=t²+1 and y=t³−t. What is dy/dx at t=2?",
+    [
+      "11/4",
+      "4/11",
+      "11/2",
+      "3/4"
+    ],
+    0,
+    "Divide dy/dt=3t²−1 by dx/dt=2t, which evaluate to 11 and 4.",
+    [
+      "ap-calculus-bc"
+    ],
+    9
+  ],
+  [
+    "parametric",
+    "For x=t² and y=t³, what is d²y/dx² at t=2?",
+    [
+      "3/8",
+      "3/4",
+      "3/2",
+      "3"
+    ],
+    0,
+    "First dy/dx=3t/2. Differentiate with respect to t and divide by dx/dt=2t.",
+    [
+      "ap-calculus-bc"
+    ],
+    9
+  ],
+  [
+    "parametric",
+    "For x=t²−1 and y=t²−4t, at what t does the curve have a horizontal tangent?",
+    [
+      "2",
+      "0",
+      "1",
+      "4"
+    ],
+    0,
+    "A horizontal tangent needs dy/dt=2t−4=0 and dx/dt=2t≠0.",
+    [
+      "ap-calculus-bc"
+    ],
+    9
+  ],
+  [
+    "parametric",
+    "What is the length of x=3t, y=4t on 0≤t≤2?",
+    [
+      "10",
+      "5",
+      "14",
+      "√14"
+    ],
+    0,
+    "The constant speed is √(3²+4²)=5. Integrate over a time interval of length 2.",
+    [
+      "ap-calculus-bc"
+    ],
+    9
+  ],
+  [
+    "parametric",
+    "A particle’s velocity is v(t)=⟨2t,3t²⟩ and its position at t=0 is ⟨1,−1⟩. What is its position at t=2?",
+    [
+      "⟨5,7⟩",
+      "⟨4,8⟩",
+      "⟨5,11⟩",
+      "⟨3,5⟩"
+    ],
+    0,
+    "Integrate the velocity to get displacement ⟨4,8⟩, then add the initial position.",
+    [
+      "ap-calculus-bc"
+    ],
+    9
+  ],
+  [
+    "parametric",
+    "A particle has r(t)=⟨t²,t³⟩. What is its speed at t=1?",
+    [
+      "√13",
+      "5",
+      "13",
+      "√5"
+    ],
+    0,
+    "At t=1 the velocity is ⟨2,3⟩; its magnitude is √13.",
+    [
+      "ap-calculus-bc"
+    ],
+    9
+  ],
+  [
+    "parametric",
+    "For the polar curve r=2cos θ, what is dy/dx at θ=π/4?",
+    [
+      "0",
+      "1",
+      "−1",
+      "Undefined"
+    ],
+    0,
+    "In Cartesian coordinates x=1+cos(2θ), y=sin(2θ). At π/4 the θ-derivatives are −2 and 0.",
+    [
+      "ap-calculus-bc"
+    ],
+    9
+  ],
+  [
+    "parametric",
+    "What area is enclosed by the polar curve r=2cos θ?",
+    [
+      "π",
+      "2π",
+      "4π",
+      "π/2"
+    ],
+    0,
+    "The equation describes the circle (x−1)²+y²=1, with area π.",
+    [
+      "ap-calculus-bc"
+    ],
+    9
+  ],
+  [
+    "parametric",
+    "What area lies inside r=2 and outside r=1 for 0≤θ≤π/3?",
+    [
+      "π/2",
+      "π/3",
+      "π",
+      "3π/2"
+    ],
+    0,
+    "Integrate (1/2)(4−1) over an angle of π/3.",
+    [
+      "ap-calculus-bc"
+    ],
+    9
+  ],
+  [
+    "parametric",
+    "What area is swept between the pole and r=θ² for 0≤θ≤1?",
+    [
+      "1/10",
+      "1/5",
+      "1/6",
+      "1/3"
+    ],
+    0,
+    "Integrate one half of r², or θ⁴/2, from 0 to 1.",
+    [
+      "ap-calculus-bc"
+    ],
+    9
+  ],
+  [
+    "series",
+    "What is the sum of Σ from n=0 to ∞ of 3(−1/2)ⁿ?",
+    [
+      "2",
+      "6",
+      "3/2",
+      "−6"
+    ],
+    0,
+    "The geometric sum is 3/(1+1/2)=2.",
+    [
+      "ap-calculus-bc"
+    ],
+    10
+  ],
+  [
+    "series",
+    "Which describes Σ from n=1 to ∞ of (−1)ⁿ⁻¹/n?",
+    [
+      "Conditionally convergent",
+      "Absolutely convergent",
+      "Divergent by the term test",
+      "Divergent by comparison with Σ 1/n²"
+    ],
+    0,
+    "The alternating series test gives convergence, but the absolute-value series is harmonic and diverges.",
+    [
+      "ap-calculus-bc"
+    ],
+    10
+  ],
+  [
+    "series",
+    "What is the radius of convergence of Σ from n=1 to ∞ of n(x−2)ⁿ/5ⁿ?",
+    [
+      "5",
+      "2",
+      "1/5",
+      "7"
+    ],
+    0,
+    "The limiting ratio of consecutive absolute terms is the distance from x to 2 divided by 5.",
+    [
+      "ap-calculus-bc"
+    ],
+    10
+  ],
+  [
+    "series",
+    "What is the interval of convergence of Σ from n=1 to ∞ of xⁿ/(n·3ⁿ)?",
+    [
+      "[−3,3)",
+      "(−3,3)",
+      "[−3,3]",
+      "(−3,3]"
+    ],
+    0,
+    "The radius is 3. At −3 the series is alternating harmonic; at 3 it is harmonic and diverges.",
+    [
+      "ap-calculus-bc"
+    ],
+    10
+  ],
+  [
+    "series",
+    "What is the degree-3 Maclaurin polynomial for e^(2x)?",
+    [
+      "1+2x+2x²+4x³/3",
+      "1+2x+x²+x³/3",
+      "1+2x+4x²+8x³",
+      "1+2x+2x²+8x³/3"
+    ],
+    0,
+    "Substitute 2x into 1+u+u²/2!+u³/3!.",
+    [
+      "ap-calculus-bc"
+    ],
+    10
+  ],
+  [
+    "series",
+    "What is the coefficient of x⁵ in the Maclaurin series for sin(2x)?",
+    [
+      "4/15",
+      "1/120",
+      "−4/15",
+      "8/15"
+    ],
+    0,
+    "The fifth-degree term is (2x)⁵/5!, with coefficient 32/120.",
+    [
+      "ap-calculus-bc"
+    ],
+    10
+  ],
+  [
+    "series",
+    "For S=Σ from n=1 to ∞ of (−1)ⁿ⁻¹/n², what error bound does the alternating-series remainder theorem give after four terms?",
+    [
+      "1/25",
+      "1/16",
+      "1/5",
+      "1/125"
+    ],
+    0,
+    "The absolute error is at most the first omitted term’s magnitude, 1/5².",
+    [
+      "ap-calculus-bc"
+    ],
+    10
+  ],
+  [
+    "series",
+    "Which comparison proves that Σ from n=1 to ∞ of 1/(n²+3) converges?",
+    [
+      "1/(n²+3)≤1/n² and Σ 1/n² converges",
+      "1/(n²+3)≤1/n and Σ 1/n diverges",
+      "1/(n²+3)≥1/(4n²) and Σ 1/(4n²) converges",
+      "1/(n²+3) tends to 0, which guarantees convergence"
+    ],
+    0,
+    "A nonnegative series converges when bounded above termwise by a convergent series.",
+    [
+      "ap-calculus-bc"
+    ],
+    10
+  ],
+  [
+    "series",
+    "For −1<x<1, which expression equals Σ from n=1 to ∞ of n xⁿ⁻¹?",
+    [
+      "1/(1−x)²",
+      "1/(1−x)",
+      "x/(1−x)²",
+      "−1/(1−x)²"
+    ],
+    0,
+    "Differentiate the geometric series for 1/(1−x) term by term inside its convergence interval.",
+    [
+      "ap-calculus-bc"
+    ],
+    10
+  ],
+  [
+    "series",
+    "Using e^t≤e on [0,1], which bound follows directly from the Lagrange remainder theorem for the error of the degree-2 Maclaurin polynomial of eˣ at x=1?",
+    [
+      "e/6",
+      "e/2",
+      "e/24",
+      "1/6"
+    ],
+    0,
+    "The third derivative is e^t, bounded by e, and the third-order factor is 1³/3!.",
+    [
+      "ap-calculus-bc"
+    ],
+    10
+  ],
+  [
+    "integrals",
+    "What is the integral from 0 to 1 of x eˣ dx?",
+    [
+      "1",
+      "e−1",
+      "e",
+      "e−2"
+    ],
+    0,
+    "Integration by parts gives (x−1)eˣ as an antiderivative. Its endpoint difference is 0−(−1).",
+    [
+      "ap-calculus-bc"
+    ],
+    6
+  ],
+  [
+    "integrals",
+    "What is the improper integral from 1 to ∞ of 4/x³ dx?",
+    [
+      "2",
+      "4",
+      "1",
+      "It diverges."
+    ],
+    0,
+    "The antiderivative is −2/x². Its value at the upper limit approaches zero.",
+    [
+      "ap-calculus-bc"
+    ],
+    6
+  ],
+  [
+    "integrals",
+    "Use two Euler steps of size 0.5 for y′=x+y, y(0)=1. What is the estimate at x=1?",
+    [
+      "2.5",
+      "2",
+      "2.25",
+      "3"
+    ],
+    0,
+    "The first update is y=1+0.5(1)=1.5. The second uses slope 0.5+1.5=2, giving y=2.5.",
+    [
+      "ap-calculus-bc"
+    ],
+    7
+  ],
+  [
+    "integrals",
+    "For the logistic equation P′=0.4P(1−P/60), at what population is P′ greatest?",
+    [
+      "30",
+      "15",
+      "48",
+      "60"
+    ],
+    0,
+    "The growth rate is a downward parabola with zeros at P=0 and P=60, so the maximum is halfway between.",
+    [
+      "ap-calculus-bc"
+    ],
+    7
+  ],
+  [
+    "integrals",
+    "Which integral gives the arc length of y=x² from x=0 to x=1?",
+    [
+      "∫₀¹ √(1+4x²) dx",
+      "∫₀¹ (1+4x²) dx",
+      "∫₀¹ √(1+x⁴) dx",
+      "∫₀¹ √(1+2x) dx"
+    ],
+    0,
+    "Graph length uses √(1+(y′)²); here y′=2x.",
+    [
+      "ap-calculus-bc"
+    ],
+    8
+  ],
+  [
+    "mechanics",
+    "A cart’s velocity changes linearly from −2 m/s to +6 m/s over 4 s. What is its displacement?",
+    [
+      "+8 m",
+      "+16 m",
+      "+24 m",
+      "−8 m"
+    ],
+    0,
+    "Average velocity is (−2+6)/2=2 m/s. Multiply it by 4 s.",
+    [
+      "ap-physics-1"
+    ],
+    1
+  ],
+  [
+    "mechanics",
+    "Two balls leave the same horizontal ledge with horizontal speeds v and 2v. Neglect air resistance. What is the ratio of faster to slower horizontal ranges?",
+    [
+      "2:1",
+      "4:1",
+      "√2:1",
+      "1:1"
+    ],
+    0,
+    "The vertical motion and flight times are identical. Horizontal range scales with horizontal speed.",
+    [
+      "ap-physics-1"
+    ],
+    1
+  ],
+  [
+    "mechanics",
+    "An object has acceleration −3 m/s² and velocity −2 m/s at an instant. What is it doing?",
+    [
+      "Moving in the negative direction and speeding up",
+      "Moving in the negative direction and slowing down",
+      "Moving in the positive direction and speeding up",
+      "Momentarily at rest"
+    ],
+    0,
+    "Velocity is negative and acceleration has the same sign, increasing speed.",
+    [
+      "ap-physics-1"
+    ],
+    1
+  ],
+  [
+    "mechanics",
+    "Blocks of 2 kg and 3 kg touch on a frictionless level surface. A 15 N force pushes the 2 kg block toward the 3 kg block. What force does it exert on the 3 kg block?",
+    [
+      "9 N",
+      "6 N",
+      "15 N",
+      "3 N"
+    ],
+    0,
+    "The system accelerates at 15/5=3 m/s². The 3 kg block needs 9 N.",
+    [
+      "ap-physics-1"
+    ],
+    2
+  ],
+  [
+    "mechanics",
+    "The maximum speed without skidding on a flat circular road depends on radius r. What happens if r doubles and the friction coefficient stays fixed?",
+    [
+      "It is multiplied by √2.",
+      "It doubles.",
+      "It is halved.",
+      "It does not change."
+    ],
+    0,
+    "Static friction provides centripetal force, so v_max=√(μₛgr).",
+    [
+      "ap-physics-1"
+    ],
+    2
+  ],
+  [
+    "mechanics",
+    "A person stands on a scale in an elevator moving upward but slowing down. How does the reading compare with the person’s weight?",
+    [
+      "It is less than the weight.",
+      "It is greater than the weight.",
+      "It equals the weight.",
+      "It must be zero."
+    ],
+    0,
+    "Acceleration is downward, so the upward normal force is less than weight.",
+    [
+      "ap-physics-1"
+    ],
+    2
+  ],
+  [
+    "mechanics",
+    "A block starts and ends at rest while compressing an initially uncompressed spring 0.20 m. A person does 10 J of work and friction dissipates 6 J. What is the spring constant?",
+    [
+      "200 N/m",
+      "100 N/m",
+      "500 N/m",
+      "800 N/m"
+    ],
+    0,
+    "The spring stores 4 J. Solve 4=k(0.20)²/2.",
+    [
+      "ap-physics-1"
+    ],
+    3
+  ],
+  [
+    "mechanics",
+    "A motor lifts a 20 kg crate at 0.50 m/s at constant speed. With g=10 m/s² and no losses, what is the power?",
+    [
+      "100 W",
+      "40 W",
+      "200 W",
+      "400 W"
+    ],
+    0,
+    "The lifting force is 200 N. Power is Fv=100 W.",
+    [
+      "ap-physics-1"
+    ],
+    3
+  ],
+  [
+    "mechanics",
+    "A block starts at rest on either of two frictionless straight ramps with different lengths but equal vertical drops. What must match at the bottom?",
+    [
+      "Speed",
+      "Elapsed time",
+      "Normal force",
+      "Acceleration along the ramp"
+    ],
+    0,
+    "The same loss of gravitational potential energy becomes kinetic energy.",
+    [
+      "ap-physics-1"
+    ],
+    3
+  ],
+  [
+    "mechanics",
+    "A force rises linearly from 0 to 80 N in 0.020 s and falls linearly to 0 in 0.030 s, always in the same direction. What impulse does it deliver?",
+    [
+      "2.0 N·s",
+      "1.6 N·s",
+      "2.4 N·s",
+      "4.0 N·s"
+    ],
+    0,
+    "The area under the graph is a triangle with base 0.050 s and height 80 N.",
+    [
+      "ap-physics-1"
+    ],
+    4
+  ],
+  [
+    "mechanics",
+    "Two 1 kg carts with velocities +4 m/s and −2 m/s collide and stick. With negligible external impulse, what is their final velocity?",
+    [
+      "+1 m/s",
+      "+2 m/s",
+      "+3 m/s",
+      "−1 m/s"
+    ],
+    0,
+    "Total initial momentum is +2 kg·m/s, shared by 2 kg.",
+    [
+      "ap-physics-1"
+    ],
+    4
+  ],
+  [
+    "mechanics",
+    "A ball with initial downward speed v bounces straight upward at speed v. Compare its change in momentum magnitude with that of an identical ball that comes to rest on impact.",
+    [
+      "Twice as large",
+      "The same",
+      "Half as large",
+      "Zero for the bouncing ball"
+    ],
+    0,
+    "The bounce changes momentum from −mv to +mv, while stopping changes it from −mv to 0.",
+    [
+      "ap-physics-1"
+    ],
+    4
+  ],
+  [
+    "rotation",
+    "A beam pivots at its center. A 12 N downward force acts 0.30 m left of the pivot. What downward force 0.45 m right of the pivot balances its torque?",
+    [
+      "8 N",
+      "18 N",
+      "12 N",
+      "4 N"
+    ],
+    0,
+    "The opposite torques balance when 0.45F=0.30(12).",
+    [
+      "ap-physics-1"
+    ],
+    5
+  ],
+  [
+    "rotation",
+    "A wheel has rotational inertia 0.50 kg·m² and constant net torque 2.0 N·m. Starting at rest, what is its angular speed after 3.0 s?",
+    [
+      "12 rad/s",
+      "4 rad/s",
+      "3 rad/s",
+      "1 rad/s"
+    ],
+    0,
+    "The angular acceleration is 4 rad/s², so angular speed grows to 12 rad/s.",
+    [
+      "ap-physics-1"
+    ],
+    5
+  ],
+  [
+    "rotation",
+    "How can a student compare rotational inertias of two objects about the same axle?",
+    [
+      "Use the same net torque and compare angular accelerations.",
+      "Use equal forces at different lever arms.",
+      "Compare elapsed times at equal constant speeds with no torque data.",
+      "Compare final angles after different torques without timing them."
+    ],
+    0,
+    "Identical net torque makes angular acceleration inversely proportional to rotational inertia.",
+    [
+      "ap-physics-1"
+    ],
+    5
+  ],
+  [
+    "rotation",
+    "A skater halves their rotational inertia without external torque. How does rotational kinetic energy change?",
+    [
+      "It doubles.",
+      "It halves.",
+      "It stays constant.",
+      "It quadruples."
+    ],
+    0,
+    "L is conserved and K=L²/(2I). Pulling the arms inward takes work.",
+    [
+      "ap-physics-1"
+    ],
+    6
+  ],
+  [
+    "rotation",
+    "A uniform disk and a thin hoop roll without slipping from rest down identical ramps. Which has the larger translational speed at the bottom?",
+    [
+      "The disk",
+      "The hoop",
+      "They tie.",
+      "Whichever is heavier"
+    ],
+    0,
+    "The disk has lower I/(mR²), so a larger share of its energy becomes translational kinetic energy.",
+    [
+      "ap-physics-1"
+    ],
+    6
+  ],
+  [
+    "rotation",
+    "A 2 kg point mass moves at 3 m/s on a straight line that passes 0.50 m from the origin. What is its angular momentum magnitude about the origin?",
+    [
+      "3 kg·m²/s",
+      "1.5 kg·m²/s",
+      "6 kg·m²/s",
+      "12 kg·m²/s"
+    ],
+    0,
+    "Multiply momentum by the perpendicular distance from the origin to its line of motion.",
+    [
+      "ap-physics-1"
+    ],
+    6
+  ],
+  [
+    "waves",
+    "An ideal spring oscillator’s mass increases from m to 4m with no change to the spring. What happens to its period?",
+    [
+      "It doubles.",
+      "It quadruples.",
+      "It is halved.",
+      "It is unchanged."
+    ],
+    0,
+    "The period is proportional to the square root of the mass.",
+    [
+      "ap-physics-1"
+    ],
+    7
+  ],
+  [
+    "waves",
+    "At a turning point of ideal spring oscillation, which statement is true?",
+    [
+      "Speed is zero and acceleration magnitude is maximal.",
+      "Speed is maximal and acceleration is zero.",
+      "Speed and acceleration are both zero.",
+      "Speed and acceleration are both maximal."
+    ],
+    0,
+    "At maximal displacement, the mass reverses and the restoring force is largest.",
+    [
+      "ap-physics-1"
+    ],
+    7
+  ],
+  [
+    "waves",
+    "Identical pendulums swing by 2° and 4°. In the small-angle model, how do their periods compare?",
+    [
+      "They are equal.",
+      "The 4° pendulum takes twice as long.",
+      "The 4° pendulum takes half as long.",
+      "They differ because gravity changes over the swings."
+    ],
+    0,
+    "The small-angle period depends on length and gravitational acceleration, both identical.",
+    [
+      "ap-physics-1"
+    ],
+    7
+  ],
+  [
+    "fluids",
+    "A cube floats in water with 70% submerged. What percentage is submerged in liquid 1.4 times as dense as water?",
+    [
+      "50%",
+      "70%",
+      "98%",
+      "35%"
+    ],
+    0,
+    "Submerged fraction equals the ratio of cube density to liquid density, so divide 0.70 by 1.4.",
+    [
+      "ap-physics-1"
+    ],
+    8
+  ],
+  [
+    "fluids",
+    "In incompressible steady flow a pipe narrows from area A to A/3. What happens to fluid speed?",
+    [
+      "It triples.",
+      "It decreases to one third.",
+      "It increases ninefold.",
+      "It stays the same."
+    ],
+    0,
+    "Conservation of volume flow requires Av to stay constant.",
+    [
+      "ap-physics-1"
+    ],
+    8
+  ],
+  [
+    "fluids",
+    "In a stationary liquid of density ρ, Q is 0.30 m deeper than P. What is pQ − pP?",
+    [
+      "ρg(0.30 m)",
+      "−ρg(0.30 m)",
+      "Atmospheric pressure plus ρg(0.30 m)",
+      "Zero if the walls are vertical"
+    ],
+    0,
+    "Pressure rises by ρg per unit depth. Surface pressure cancels.",
+    [
+      "ap-physics-1"
+    ],
+    8
+  ],
+  [
+    "thermo",
+    "A sealed rigid container of ideal gas is heated from 300 K to 450 K. By what factor does its pressure change?",
+    [
+      "3/2",
+      "2/3",
+      "9/4",
+      "1"
+    ],
+    0,
+    "At fixed volume and amount, pressure is proportional to absolute temperature.",
+    [
+      "ap-physics-2"
+    ],
+    1
+  ],
+  [
+    "thermo",
+    "An ideal gas expands from V to 3V at constant pressure P. How much work does it do?",
+    [
+      "2PV",
+      "3PV",
+      "−2PV",
+      "0"
+    ],
+    0,
+    "The pressure–volume area is P(3V−V)=2PV.",
+    [
+      "ap-physics-2"
+    ],
+    1
+  ],
+  [
+    "thermo",
+    "Mix 100 g of water at 80 °C with 300 g at 20 °C in an ideal insulated container. What is the resulting temperature?",
+    [
+      "35 °C",
+      "50 °C",
+      "65 °C",
+      "40 °C"
+    ],
+    0,
+    "Equal specific heats imply 100(80−T)=300(T−20).",
+    [
+      "ap-physics-2"
+    ],
+    1
+  ],
+  [
+    "electricity",
+    "Equal positive charges occupy x=−a and x=+a. Taking V=0 at infinity, what are field and potential at the origin?",
+    [
+      "Zero field and positive potential",
+      "Nonzero field and zero potential",
+      "Zero field and zero potential",
+      "Nonzero field and negative potential"
+    ],
+    0,
+    "Opposing field vectors cancel; the two positive scalar potentials add.",
+    [
+      "ap-physics-2"
+    ],
+    2
+  ],
+  [
+    "electricity",
+    "A −2 nC particle moves from 10 V to 40 V. How does its potential energy change?",
+    [
+      "It decreases by 60 nJ.",
+      "It increases by 60 nJ.",
+      "It decreases by 15 nJ.",
+      "It increases by 15 nJ."
+    ],
+    0,
+    "Use ΔU=qΔV=(−2 nC)(30 V).",
+    [
+      "ap-physics-2"
+    ],
+    2
+  ],
+  [
+    "electricity",
+    "At distance r from a point charge, the field magnitude is E and potential relative to infinity is V. What are their values at 3r?",
+    [
+      "E/9 and V/3",
+      "E/3 and V/3",
+      "E/9 and V/9",
+      "3E and 9V"
+    ],
+    0,
+    "The field follows the inverse square of distance; potential follows its inverse.",
+    [
+      "ap-physics-2"
+    ],
+    2
+  ],
+  [
+    "electricity",
+    "A 12 V ideal battery powers a 2 Ω resistor in series with a parallel pair of 4 Ω resistors. What current flows through either 4 Ω resistor?",
+    [
+      "1.5 A",
+      "3 A",
+      "6 A",
+      "0.75 A"
+    ],
+    0,
+    "The pair has resistance 2 Ω. The current is 3 A before splitting equally.",
+    [
+      "ap-physics-2"
+    ],
+    3
+  ],
+  [
+    "electricity",
+    "A resistor alone across an ideal battery dissipates P. An identical resistor is added in series. What is the original resistor’s power now?",
+    [
+      "P/4",
+      "P/2",
+      "P",
+      "2P"
+    ],
+    0,
+    "Total resistance doubles, so current halves. The original resistor’s power scales with current squared.",
+    [
+      "ap-physics-2"
+    ],
+    3
+  ],
+  [
+    "electricity",
+    "An isolated charged capacitor’s capacitance doubles without leakage. What happens to its voltage?",
+    [
+      "It halves.",
+      "It doubles.",
+      "It stays fixed.",
+      "It becomes zero."
+    ],
+    0,
+    "Charge is fixed, and V=Q/C.",
+    [
+      "ap-physics-2"
+    ],
+    3
+  ],
+  [
+    "magnetism",
+    "A positive ion travels to the right through a magnetic field directed into the page. Which way does the force point?",
+    [
+      "Up the page",
+      "Down the page",
+      "Out of the page",
+      "To the left"
+    ],
+    0,
+    "For a positive charge, right crossed with into the page points up.",
+    [
+      "ap-physics-2"
+    ],
+    4
+  ],
+  [
+    "magnetism",
+    "An upward magnetic field through a closed horizontal conducting loop grows stronger. From above, which way does the induced current flow?",
+    [
+      "Clockwise",
+      "Counterclockwise",
+      "No current because the loop is stationary",
+      "Either direction"
+    ],
+    0,
+    "Its field opposes the upward increase. A clockwise current as seen from above gives a downward field.",
+    [
+      "ap-physics-2"
+    ],
+    4
+  ],
+  [
+    "magnetism",
+    "A positive particle follows a circle of radius r in a uniform magnetic field. What is the new radius if its speed doubles and field magnitude halves?",
+    [
+      "4r",
+      "2r",
+      "r",
+      "r/4"
+    ],
+    0,
+    "Magnetic and centripetal forces give r=mv/(qB); each change doubles the radius.",
+    [
+      "ap-physics-2"
+    ],
+    4
+  ],
+  [
+    "optics",
+    "Light goes from air into glass of index 1.50. Incidence is 30° from the normal. What is the sine of the refracted angle?",
+    [
+      "1/3",
+      "1/2",
+      "3/4",
+      "1"
+    ],
+    0,
+    "Snell’s law gives (1/1.50)sin 30°=1/3.",
+    [
+      "ap-physics-2"
+    ],
+    5
+  ],
+  [
+    "optics",
+    "An object lies within the focal length of a thin converging lens. What image does it form?",
+    [
+      "Virtual, upright, enlarged",
+      "Real, inverted, enlarged",
+      "Real, upright, reduced",
+      "Virtual, inverted, reduced"
+    ],
+    0,
+    "The image distance is negative, and the magnification is positive and greater than one.",
+    [
+      "ap-physics-2"
+    ],
+    5
+  ],
+  [
+    "optics",
+    "A ray travels from glass of index 1.50 to air. What is the sine of the critical angle from the normal?",
+    [
+      "2/3",
+      "1/3",
+      "3/4",
+      "1"
+    ],
+    0,
+    "At the critical angle the refracted ray is at 90°. Snell’s law gives 1/1.50.",
+    [
+      "ap-physics-2"
+    ],
+    5
+  ],
+  [
+    "waves",
+    "In a double-slit setup, only the slit separation doubles. How does bright-fringe spacing near the center change?",
+    [
+      "It halves.",
+      "It doubles.",
+      "It stays fixed.",
+      "It falls to a quarter."
+    ],
+    0,
+    "At small angles the spacing is λL/d.",
+    [
+      "ap-physics-2"
+    ],
+    6
+  ],
+  [
+    "waves",
+    "Two initially in-phase sound waves of equal amplitude reach a microphone with a path difference of half a wavelength. What happens?",
+    [
+      "Destructive interference",
+      "Constructive interference",
+      "A wave at twice the frequency",
+      "A beat at the original frequency"
+    ],
+    0,
+    "A half-wavelength path difference gives opposite phases and ideal cancellation.",
+    [
+      "ap-physics-2"
+    ],
+    6
+  ],
+  [
+    "waves",
+    "A fixed–fixed string has fundamental frequency 60 Hz. Which frequency has exactly three antinodes?",
+    [
+      "180 Hz",
+      "90 Hz",
+      "120 Hz",
+      "240 Hz"
+    ],
+    0,
+    "The nth harmonic has n antinodes and frequency n times the fundamental.",
+    [
+      "ap-physics-2"
+    ],
+    6
+  ],
+  [
+    "modern",
+    "Light above threshold strikes a metal. Its frequency increases at fixed irradiance. What happens to the maximum photoelectron kinetic energy?",
+    [
+      "It increases.",
+      "It decreases.",
+      "It stays unchanged.",
+      "It becomes zero."
+    ],
+    0,
+    "Maximum kinetic energy is hf minus the metal’s fixed work function.",
+    [
+      "ap-physics-2"
+    ],
+    7
+  ],
+  [
+    "modern",
+    "An atom drops from −1.5 eV to −4.0 eV. What is the emitted photon energy?",
+    [
+      "2.5 eV",
+      "5.5 eV",
+      "−2.5 eV",
+      "4.0 eV"
+    ],
+    0,
+    "The photon carries the positive difference between the initial and final energies.",
+    [
+      "ap-physics-2"
+    ],
+    7
+  ],
+  [
+    "modern",
+    "A sample contains 1,600 identical unstable nuclei. How many are expected to remain undecayed after three half-lives?",
+    [
+      "200",
+      "400",
+      "533",
+      "800"
+    ],
+    0,
+    "Apply three successive factors of one half.",
+    [
+      "ap-physics-2"
+    ],
+    7
+  ],
+  [
+    "mechanics",
+    "A particle’s position is x(t)=t³−6t²+9t meters. What total distance does it travel from 0 to 4 s?",
+    [
+      "12 m",
+      "4 m",
+      "8 m",
+      "16 m"
+    ],
+    0,
+    "Velocity changes sign at 1 s and 3 s. Positions at 0, 1, 3, and 4 s are 0, 4, 0, and 4 m.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    1
+  ],
+  [
+    "mechanics",
+    "A particle has v(t)=2t−t² in m/s. What is its displacement from 0 to 3 s?",
+    [
+      "0 m",
+      "3 m",
+      "−3 m",
+      "9 m"
+    ],
+    0,
+    "Integrating gives [t²−t³/3] from 0 to 3, which is zero.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    1
+  ],
+  [
+    "mechanics",
+    "A bead has x(t)=2t² and y(t)=t³ in meters. What is its speed at 1 s?",
+    [
+      "5 m/s",
+      "7 m/s",
+      "√13 m/s",
+      "25 m/s"
+    ],
+    0,
+    "The velocity components are 4 and 3 m/s, with magnitude 5 m/s.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    1
+  ],
+  [
+    "mechanics",
+    "A 2 kg cart starts at rest. A net force F(t)=6t² N acts along +x. What is its speed at 2 s?",
+    [
+      "8 m/s",
+      "4 m/s",
+      "12 m/s",
+      "24 m/s"
+    ],
+    0,
+    "Acceleration is 3t². Integrating gives v=t³.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    2
+  ],
+  [
+    "mechanics",
+    "A mass m starts with speed v₀ and experiences only a linear drag force whose component along its initial direction is −bv, with b positive. When does its speed reach v₀/4?",
+    [
+      "m ln(4)/b",
+      "m/(4b)",
+      "4m/b",
+      "b ln(4)/m"
+    ],
+    0,
+    "Solve m dv/dt=−bv to get v=v₀ exp(−bt/m), then set the exponential to 1/4.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    2
+  ],
+  [
+    "mechanics",
+    "A bead travels around a circle of radius 2 m with speed v(t)=3t in m/s. What is its acceleration magnitude at 1 s?",
+    [
+      "√117/2 m/s²",
+      "9/2 m/s²",
+      "3 m/s²",
+      "15/2 m/s²"
+    ],
+    0,
+    "Tangential and radial components are 3 and 9/2 m/s². They are perpendicular.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    2
+  ],
+  [
+    "mechanics",
+    "A force F(x)=6x−3x² N acts along x. What work does it do from x=0 to x=3 m?",
+    [
+      "0 J",
+      "9 J",
+      "−9 J",
+      "27 J"
+    ],
+    0,
+    "The integral is [3x²−x³] from 0 to 3, which equals zero.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    3
+  ],
+  [
+    "mechanics",
+    "A conservative force is F(x)=−8x³ in SI units. If U(0)=0, what is U at x=2 m?",
+    [
+      "32 J",
+      "−32 J",
+      "16 J",
+      "64 J"
+    ],
+    0,
+    "F=−dU/dx, so integrating 8x³ gives U=2x⁴.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    3
+  ],
+  [
+    "mechanics",
+    "A particle has v(t)=2t, x(0)=0, and F(x)=3x in SI units. What instantaneous power does this force deliver at 2 s?",
+    [
+      "48 W",
+      "24 W",
+      "16 W",
+      "96 W"
+    ],
+    0,
+    "Integrate velocity to get x=t². Then F=12 N and v=4 m/s at 2 s, so Fv=48 W.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    3
+  ],
+  [
+    "mechanics",
+    "A 3 kg object initially moves at −2 m/s. A force F(t)=12t(1−t) N acts from 0 to 1 s. What is the final momentum?",
+    [
+      "−4 kg·m/s",
+      "−8 kg·m/s",
+      "2 kg·m/s",
+      "−2 kg·m/s"
+    ],
+    0,
+    "The impulse is the time integral, 2 N·s. Add it to −6 kg·m/s.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    4
+  ],
+  [
+    "mechanics",
+    "A rod extends from x=0 to L with linear density λ(x)=Cx². Where is its center of mass?",
+    [
+      "3L/4",
+      "L/2",
+      "2L/3",
+      "4L/5"
+    ],
+    0,
+    "Divide the first mass moment CL⁴/4 by the mass CL³/3.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    4
+  ],
+  [
+    "mechanics",
+    "Two initially stationary carts push apart on a frictionless track. The first has twice the mass of the second. What is K₁/K₂ afterward?",
+    [
+      "1/2",
+      "1/4",
+      "1",
+      "2"
+    ],
+    0,
+    "Momentum magnitudes are equal and kinetic energy at fixed momentum is inversely proportional to mass.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    4
+  ],
+  [
+    "rotation",
+    "A rod from x=0 to L has density λ(x)=Cx and total mass M. Find its moment of inertia about a perpendicular axis through x=0.",
+    [
+      "ML²/2",
+      "ML²/3",
+      "ML²/4",
+      "2ML²/3"
+    ],
+    0,
+    "Integrate x²λ(x) to obtain CL⁴/4; the mass is CL²/2.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    5
+  ],
+  [
+    "rotation",
+    "A wheel with moment of inertia 4 kg·m² starts at rest. The net torque is 12t N·m. What angular displacement occurs in 2 s?",
+    [
+      "4 rad",
+      "3 rad",
+      "6 rad",
+      "8 rad"
+    ],
+    0,
+    "Angular acceleration is 3t. Integrating twice from rest gives θ−θ₀=t³/2.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    5
+  ],
+  [
+    "rotation",
+    "A rigid wheel starts with angular velocity 3 rad/s and slows under constant angular acceleration −2 rad/s². Through what angle does it turn before stopping?",
+    [
+      "2.25 rad",
+      "1.50 rad",
+      "4.50 rad",
+      "0.75 rad"
+    ],
+    0,
+    "It takes 1.5 s to stop. Average angular velocity is 1.5 rad/s, yielding 2.25 rad.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    5
+  ],
+  [
+    "rotation",
+    "A net torque τ(θ)=8θ N·m acts in the direction of increasing angle from θ=0 to 2 rad. What is the increase in rotational kinetic energy?",
+    [
+      "16 J",
+      "8 J",
+      "32 J",
+      "4 J"
+    ],
+    0,
+    "Integrate torque with respect to angle: [4θ²] from 0 to 2.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    6
+  ],
+  [
+    "rotation",
+    "A figure skater reduces rotational inertia to a third of its original value without external torque. What is the final-to-initial ratio of rotational kinetic energy?",
+    [
+      "3",
+      "1/3",
+      "1",
+      "9"
+    ],
+    0,
+    "Angular momentum is conserved, and K=L²/(2I).",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    6
+  ],
+  [
+    "rotation",
+    "A solid disk rolls without slipping from rest down a height h without energy loss. What is its final speed?",
+    [
+      "√(4gh/3)",
+      "√(2gh)",
+      "√(gh)",
+      "√(2gh/3)"
+    ],
+    0,
+    "I=mR²/2 and ω=v/R give mgh=mv²/2+mv²/4.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    6
+  ],
+  [
+    "waves",
+    "An oscillator obeys x(t)=A cos(ωt). What fraction of its total energy is kinetic when x=A/3?",
+    [
+      "8/9",
+      "1/9",
+      "1/3",
+      "2/3"
+    ],
+    0,
+    "Potential energy scales as displacement squared, so it accounts for 1/9.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    7
+  ],
+  [
+    "waves",
+    "A mass m moves in U(x)=U₀+a(x−1)²+b(x−1)⁴, with a and b positive. What is its small-oscillation angular frequency near x=1?",
+    [
+      "√(2a/m)",
+      "√(a/m)",
+      "√(4b/m)",
+      "√(2b/m)"
+    ],
+    0,
+    "The local linear restoring force is −2a(x−1), so the effective spring constant is 2a.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    7
+  ],
+  [
+    "waves",
+    "An oscillator has x(0)=0 and v(0)=−v₀, where v₀ is positive. Which function satisfies both and has angular frequency ω?",
+    [
+      "−(v₀/ω) sin(ωt)",
+      "(v₀/ω) sin(ωt)",
+      "−(v₀/ω) cos(ωt)",
+      "−v₀ω sin(ωt)"
+    ],
+    0,
+    "Sine vanishes at t=0. Its coefficient times ω must equal −v₀.",
+    [
+      "ap-physics-c-mechanics"
+    ],
+    7
+  ],
+  [
+    "electricity",
+    "A uniformly charged insulating sphere of radius R has volume charge density ρ>0. What is the field at r=R/2?",
+    [
+      "ρR/(6ε₀) outward",
+      "ρR/(3ε₀) outward",
+      "ρR/(2ε₀) outward",
+      "Zero"
+    ],
+    0,
+    "Gauss’s law gives E=ρr/(3ε₀) inside.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    1
+  ],
+  [
+    "electricity",
+    "A point charge q lies at the center of a cube. What outward electric flux crosses one face?",
+    [
+      "q/(6ε₀)",
+      "q/(4ε₀)",
+      "q/ε₀",
+      "Zero"
+    ],
+    0,
+    "Total outward flux is q/ε₀; symmetry divides it among six faces.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    1
+  ],
+  [
+    "electricity",
+    "What is the electric field magnitude above a single infinite nonconducting sheet with uniform positive surface charge density σ in vacuum?",
+    [
+      "σ/(2ε₀)",
+      "σ/ε₀",
+      "2σ/ε₀",
+      "Zero"
+    ],
+    0,
+    "A Gaussian pillbox encloses σA and has two equal faces carrying outward flux.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    1
+  ],
+  [
+    "electricity",
+    "Along x, Eₓ(x)=4x³ in SI units. What is V(2 m)−V(1 m)?",
+    [
+      "−15 V",
+      "15 V",
+      "−16 V",
+      "−7 V"
+    ],
+    0,
+    "The potential difference is the negative of [x⁴] from 1 to 2.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    2
+  ],
+  [
+    "electricity",
+    "A charge +q is at x=−a and −q is at x=+a. What is the potential and field at the origin, with zero potential at infinity?",
+    [
+      "V=0 and the field points in +x",
+      "V=0 and the field is zero",
+      "V>0 and the field is zero",
+      "V=0 and the field points in −x"
+    ],
+    0,
+    "The scalar potentials cancel. Both electric fields point toward +x.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    2
+  ],
+  [
+    "electricity",
+    "In a region V(x,y)=3x²−4xy in SI units. What is Eᵧ at (2,1)?",
+    [
+      "8 V/m",
+      "−8 V/m",
+      "4 V/m",
+      "−4 V/m"
+    ],
+    0,
+    "Compute −∂V/∂y=4x.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    2
+  ],
+  [
+    "electricity",
+    "A charged parallel-plate capacitor is disconnected from its battery. Plate separation doubles with area unchanged. What happens to stored energy, neglecting fringing?",
+    [
+      "It doubles.",
+      "It halves.",
+      "It is unchanged.",
+      "It quadruples."
+    ],
+    0,
+    "Q stays fixed and capacitance halves. U=Q²/(2C) therefore doubles.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    3
+  ],
+  [
+    "electricity",
+    "A neutral conductor encloses a cavity holding an isolated charge +q. What net charge appears on its outer surface?",
+    [
+      "+q",
+      "−q",
+      "0",
+      "+2q"
+    ],
+    0,
+    "A Gaussian surface in the conducting metal requires −q on the cavity wall. The conductor stays neutral.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    3
+  ],
+  [
+    "electricity",
+    "How much energy is stored when a 4 μF capacitor is charged from zero to 6 μC?",
+    [
+      "4.5 μJ",
+      "9 μJ",
+      "12 μJ",
+      "36 μJ"
+    ],
+    0,
+    "Integrate q/C over charge to get Q²/(2C), or 36/8 μJ.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    3
+  ],
+  [
+    "electricity",
+    "A capacitor discharges through resistance R. When does its current magnitude reach one tenth of its initial value?",
+    [
+      "RC ln(10)",
+      "RC/10",
+      "10RC",
+      "RC ln(2)"
+    ],
+    0,
+    "The current magnitude decays by exp(−t/RC).",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    4
+  ],
+  [
+    "electricity",
+    "An initially uncharged capacitor C is placed in series with resistor R and ideal battery V. What is its stored energy at t=RC ln(2)?",
+    [
+      "CV²/8",
+      "CV²/4",
+      "CV²/2",
+      "CV²/16"
+    ],
+    0,
+    "At that time capacitor voltage is V/2, and energy is C(V/2)²/2.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    4
+  ],
+  [
+    "electricity",
+    "A wire is stretched to twice its length with uniform cross section, unchanged volume, and unchanged resistivity. If its initial resistance is R, what is the new resistance?",
+    [
+      "4R",
+      "2R",
+      "R/2",
+      "R"
+    ],
+    0,
+    "The length doubles and the area halves. Resistance is ρL/A.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    4
+  ],
+  [
+    "magnetism",
+    "A long solid wire of radius R carries current I uniformly across its cross section. What magnetic field magnitude is found at r=R/2?",
+    [
+      "μ₀I/(4πR)",
+      "μ₀I/(2πR)",
+      "μ₀I/(πR)",
+      "μ₀I/(8πR)"
+    ],
+    0,
+    "The enclosed current is I/4 and the Ampèrian path circumference is πR.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    5
+  ],
+  [
+    "magnetism",
+    "A straight wire on the x-axis carries current in +x. A positive charge at (0,y,0), y>0, moves in +x. Which way is the magnetic force?",
+    [
+      "−y",
+      "+y",
+      "+z",
+      "−z"
+    ],
+    0,
+    "At that point B points in +z. The vector product of +x and +z points in −y.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    5
+  ],
+  [
+    "magnetism",
+    "A current loop of area A carries current I in field B. Its magnetic moment makes 60° with the field. What is its potential energy with zero at 90°?",
+    [
+      "−IAB/2",
+      "IAB/2",
+      "−√3 IAB/2",
+      "0"
+    ],
+    0,
+    "Use U=−μB cos θ with μ=IA.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    5
+  ],
+  [
+    "magnetism",
+    "The flux through a loop is Φ(t)=6t−2t² Wb. When does induced emf first vanish for nonnegative t?",
+    [
+      "1.5 s",
+      "0 s",
+      "2 s",
+      "3 s"
+    ],
+    0,
+    "By Faraday’s law the emf vanishes when dΦ/dt=6−4t=0.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    6
+  ],
+  [
+    "magnetism",
+    "A conducting bar of length ℓ moves along conducting rails at speed at, perpendicular to the uniform field B and to its length. The field is perpendicular to the rail plane. With circuit resistance R and negligible self-inductance, what energy is dissipated from 0 to T?",
+    [
+      "B²ℓ²a²T³/(3R)",
+      "B²ℓ²a²T²/(2R)",
+      "BℓaT²/(2R)",
+      "B²ℓ²a²T³/R"
+    ],
+    0,
+    "Emf is Bℓat. Integrate emf squared divided by R over time.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    6
+  ],
+  [
+    "magnetism",
+    "A loop of area A rotates in a uniform field B so its normal makes angle ωt with the field. What is the maximum emf magnitude?",
+    [
+      "BAω",
+      "BA/ω",
+      "BAω²",
+      "BA"
+    ],
+    0,
+    "The flux is BA cos(ωt); the magnitude of its derivative peaks at BAω.",
+    [
+      "ap-physics-c-electricity-and-magnetism"
+    ],
+    6
   ]
 ];
