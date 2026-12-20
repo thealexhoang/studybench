@@ -1,9 +1,11 @@
 import {exams,topics} from "./catalog.js";
 import {bank} from "./bank.js";
+import {typeset} from "./math.js";
 import {buildSet,scoreSet} from "./engine.js";
 const $=id=>document.getElementById(id);
 const views=["home","detail","quiz"];
 const make=(tag,value="",cls="")=>{const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;return n;};
+const rich=(tag,value,cls="")=>typeset(make(tag,"",cls),value);
 function button(label,action,cls="quiet"){const b=make("button",label,cls);b.type="button";b.addEventListener("click",action);return b;}
 function link(label,href){const n=make("a",label);n.href=href;n.rel="noreferrer";return n;}
 const key="studybench-history-v1";
@@ -115,17 +117,17 @@ function renderQuestion(){
  const bar=make("div","","quizbar");bar.append(button("Exit drill",()=>{clearInterval(interval);session=null;openExam(s.e);}),make("span",s.timed?"Timed drill":"Practice","pill"));v.append(bar,make("p",s.e.title,"eyebrow"));
  const indicator=make("div","","quizbar");indicator.append(make("span","Question "+(s.i+1)+" of "+s.questions.length));if(s.timed){const clock=make("span","","clock");clock.id="timer";clock.setAttribute("role","timer");indicator.append(clock);}v.append(indicator);
  const prog=make("progress");prog.max=s.questions.length;prog.value=s.i+1;prog.setAttribute("aria-label","Question progress");v.append(prog);
- const panel=make("section","","panel");const title=make("h1",row[1],"questiontitle prompt");title.tabIndex=-1;title.id="question-title";panel.append(make("p",questionLabel(s.e,row),"small"),title);
+ const panel=make("section","","panel");const title=rich("h1",row[1],"questiontitle prompt");title.tabIndex=-1;title.id="question-title";panel.append(make("p",questionLabel(s.e,row),"small"),title);
  const options=make("div","","choices");const buttons=[];
  for(const [idx,c] of choices.entries()){
  const b=button("",()=>{s.selected=idx;buttons.forEach((n,j)=>n.setAttribute("aria-pressed",String(j===idx)));submit.disabled=false;});
- b.append(make("span",String.fromCharCode(65+idx),"choice-letter"),make("span",c.text,"choice-text"));
+ b.append(make("span",String.fromCharCode(65+idx),"choice-letter"),rich("span",c.text,"choice-text"));
  b.setAttribute("aria-pressed",String(idx===s.selected));if(s.graded){b.disabled=true;if(c.isCorrect)b.classList.add("correct");else if(idx===s.selected)b.classList.add("incorrect");}buttons.push(b);options.append(b);
  }
  panel.append(options);
  const submit=button(s.timed?"Lock in answer":"Check answer",deliverAnswer,"primary");submit.disabled=s.selected===null;
  const dock=make("div","","drill-actions");
- if(s.graded){const good=choices[s.selected].isCorrect;const p=make("p",(good?"Correct. ":"Not quite. ")+row[4],"feedback "+(good?"correct":"incorrect"));p.id="feedback";p.tabIndex=-1;panel.append(p);dock.append(button(s.i+1===s.questions.length?"See results":"Next question",advance,"primary"));}else{dock.append(submit);if(s.timed)dock.append(button("Skip question",advance));}
+ if(s.graded){const good=choices[s.selected].isCorrect;const p=rich("p",(good?"Correct. ":"Not quite. ")+row[4],"feedback "+(good?"correct":"incorrect"));p.id="feedback";p.tabIndex=-1;panel.append(p);dock.append(button(s.i+1===s.questions.length?"See results":"Next question",advance,"primary"));}else{dock.append(submit);if(s.timed)dock.append(button("Skip question",advance));}
  panel.append(dock);
  v.append(panel);if(s.timed)updateClock();
 }
@@ -136,7 +138,7 @@ function finish(expired=false){
  const p=make("section","","panel");p.append(make("p",points+" / "+s.questions.length,"score"),make("p",(expired?"Time expired. Unsubmitted answers count as missed. ":"")+"Raw practice score, not an AP or CLEP score."));
  const actions=make("div","","actions");actions.append(button("New set",()=>start(s.e,s.slug,s.timed),"primary"),button("Back to exam",()=>openExam(s.e)));
  if(missed.length)actions.append(button("Retry missed",()=>start(s.e,s.slug,false,missed.map(m=>m.row))));p.append(actions);v.append(p);const review=make("section","","panel");review.append(make("h2","Answer review"));
- for(const [i,q] of s.questions.entries()){const d=make("details");const c=q.choices[s.answers[i]];d.append(make("summary",(c?.isCorrect?"Correct":c?"Missed":"Unanswered")+" · "+questionLabel(s.e,q.row)),make("p",q.row[1],"prompt"),make("p","Your answer: "+(c?.text??"Not submitted")),make("p","Correct answer: "+q.row[2][q.row[3]]),make("p",q.row[4]));review.append(d);}v.append(review);h.focus();
+ for(const [i,q] of s.questions.entries()){const d=make("details");const c=q.choices[s.answers[i]];d.append(make("summary",(c?.isCorrect?"Correct":c?"Missed":"Unanswered")+" · "+questionLabel(s.e,q.row)),rich("p",q.row[1],"prompt"),rich("p","Your answer: "+(c?.text??"Not submitted")),rich("p","Correct answer: "+q.row[2][q.row[3]]),rich("p",q.row[4]));review.append(d);}v.append(review);h.focus();
 }
 document.querySelectorAll(".top nav a").forEach(n=>n.addEventListener("click",()=>{if($("home").hidden)home();if(n.hash==="#about")$("about").open=true;}));
 $("clear-history").addEventListener("click",()=>{try{localStorage.removeItem(key);$("history-status").textContent="Local history cleared.";}catch{$("history-status").textContent="Local browser storage is unavailable.";}});buildSubjectControls();renderCatalog();

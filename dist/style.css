@@ -139,3 +139,10 @@ summary { cursor:pointer; font-weight:700; min-height:44px; padding:.65rem .15re
  button { transition:none }
  button:active:not(:disabled),.subject-card:hover { transform:none }
 }
+
+/* KaTeX emits native MathML; it follows the site’s theme and needs no web fonts. */
+.math-inline math,.math-display math { font-size:1.07em }
+.math-display,.math-wide { max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain }
+.math-display { display:block; padding:.25em 0 }
+.math-wide { display:inline-block; vertical-align:middle }
+.choices math { font-size:1.16em; math-style:normal }
